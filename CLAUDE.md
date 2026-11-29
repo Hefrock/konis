@@ -87,7 +87,7 @@ CSV format · 0007 AirNow curated, network limits · 0008 linked-document harves
 0009 Xact x wind (run: undefined, no comparison group) · 0010 curated weather ·
 0011 seismic detonation time · 0012 transect by distance (Part A done; Part B live) ·
 0013 Missouri and Army ASC sources, T0 confirmed · 0014 two-in-a-row alerts, Army model seed ·
-0015 weekly data releases · 0016 status page · 0017 90-day capture backstop (proposed) · 0018 page change by visible text, retired sources.
+0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources.
 
 ## Conventions
 
