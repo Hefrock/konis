@@ -47,3 +47,6 @@ files and 3/3 docs-archive assets match their manifests. The weekly release now 
 28 Nov: the first release run with verify stopped on a real gap: the ADR 0011 seismic waveform
 (N4.N41A, 1.3 MB) was never committed because `.gitignore` excluded `*.mseed`. Committed the
 original file (sha256 matches its 26 Nov manifest) and allowed `*.mseed` under data/raw.
+29 Nov: external cron (cron-job.org) dispatches ingest-live at :07/:37; Claude backup disabled.
+ADR 0017 (proposed) 90-day backstop. ADR 0018: pages change only when visible text or links
+change (39 stored iepa_updates versions were 1 distinct page); army_article_297039 retired (404).
