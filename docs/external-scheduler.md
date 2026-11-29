@@ -1,6 +1,7 @@
 # External scheduler for `ingest-live` (owner setup)
 
-Status: proposed 29 Nov 2026. Not set up yet; needs the owner (a token and an external account).
+Status: in use since 29 Nov 2026 (first dispatch 14:00:49 UTC, HTTP 204, capture committed). Token expires
+27 Feb 2027; rotate it before then.
 
 ## Why
 
