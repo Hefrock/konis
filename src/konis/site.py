@@ -122,6 +122,27 @@ def documents(raw: Path) -> list[dict]:
     return sorted(docs.values(), key=lambda d: d["fetched_at_utc"], reverse=True)
 
 
+def gone_pages(raw: Path, logs: Path | None = None) -> list[dict]:
+    """Sources retired because the publisher removed the page (ADR 0018), with the last
+    archived copy. Reads the source registry and raw manifests only."""
+    from konis.capture.sources import SOURCES
+    out = []
+    for src in SOURCES:
+        if not src.retired:
+            continue
+        mans = sorted((raw / src.source_id).glob("*/*.manifest.json"))
+        if not mans:
+            continue
+        man = json.loads(mans[-1].read_text())
+        seen = (last_ok_check(logs, src.source_id) if logs else None) or man["fetched_at_utc"]
+        out.append({"source_id": src.source_id, "url": src.url, "publisher": src.publisher,
+                    "reason": src.retired,
+                    "fetched_at_utc": man["fetched_at_utc"], "last_seen_utc": seen,
+                    "archived": f"{BLOB}/{mans[-1].parent.relative_to(raw.parent.parent)}/"
+                                f"{man['file']}"})
+    return out
+
+
 # ----------------------------------------------------------------------------- chart
 
 def panel(station: str, km: float, pts: list[dict], t0: datetime, t1: datetime,
@@ -209,6 +230,8 @@ def build(out: Path, root: Path = Path(".")) -> Path:
                          last_ok_check(root / "data/capture_log", "epa_xact_metals"))
     latest = latest_capture(raw)
     docs = documents(raw)
+    gone = gone_pages(raw, root / "data/capture_log")
+    hrows = [r for r in hrows if r["source_id"] not in {g["source_id"] for g in gone}]
     seed = _rows(root / "data/seed/army_model_20261124.csv")
     area = {r["quantity"]: r["value"] for r in seed}
     built = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
@@ -230,6 +253,18 @@ def build(out: Path, root: Path = Path(".")) -> Path:
         f'<td>{_e(d["publisher"])}</td><td>{_e(d["fetched_at_utc"][:16].replace("T", " "))}</td>'
         f'<td><a href="{_e(d["archived"])}">archived copy</a></td></tr>' for d in docs)
 
+    gone_html = "" if not gone else (
+        "<h2>Pages that have disappeared</h2><p>Official pages that stopped loading after konis "
+        "archived them. &ldquo;Last loaded&rdquo; is the last time the page opened; it had not "
+        "changed since the archived copy was saved.</p>"
+        '<div class="tablewrap"><table><tr><th>Page</th><th>Publisher</th>'
+        "<th>Last loaded (UTC)</th><th>Archived copy</th></tr>" + "".join(
+            f'<tr><td>{_e(g["url"])}</td><td>{_e(g["publisher"])}</td>'
+            f'<td>{_e(g["last_seen_utc"][:16].replace("T", " "))}</td>'
+            f'<td><a href="{_e(g["archived"])}">saved '
+            f'{_e(g["fetched_at_utc"][:16].replace("T", " "))}</a></td></tr>' for g in gone)
+        + "</table></div>")
+
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>konis status</title><style>{CSS}</style></head><body><main>
@@ -249,7 +284,7 @@ affiliated with the EPA, the U.S. Army or any state agency. Official information
 <div class="fact"><span class="muted">Detonation</span><b>25 Nov, ~9:00 a.m. CST</b>
 <span class="muted">Army statement; seismic record agrees</span></div>
 <div class="fact"><span class="muted">Latest capture</span><b>{_e((latest or "none")[:16].replace("T", " "))} UTC</b>
-<span class="muted">about hourly</span></div>
+<span class="muted">every 30 minutes</span></div>
 <div class="fact"><span class="muted">Army model, ≥ 5 µg/ft² (floors)</span>
 <b>{_e(area.get("surface_deposition_area_ge_5_ug_ft2", "?"))} sq mi</b>
 <span class="muted">modelled before the event, not measured</span></div>
@@ -282,6 +317,16 @@ f"{len(failing)} source(s) had at least one failed run today; a single failure i
 available if the publisher's link changes.</p>
 <div class="tablewrap"><table><tr><th>Document</th><th>Publisher</th><th>Latest version archived (UTC)</th>
 <th></th></tr>{dlist}</table></div>
+
+{gone_html}
+<h2>How long konis keeps collecting</h2>
+<p>Every 30 minutes until all three have happened: three dry days at Burlington airport, then
+a gusty day, and EPA or the Army publishing soil and air laboratory results. After that, once a
+day until <b>30 April 2027</b>, when scheduled collection ends. If the lab results have not
+appeared by <b>23 February 2027</b> (90 days after the detonation), collection drops to once a
+day anyway. Rules fixed in advance:
+<a href="{BLOB}/docs/adr/0003-capture-schedule.md">ADR 0003</a> and
+<a href="{BLOB}/docs/adr/0017-capture-backstop-90-days.md">ADR 0017</a>.</p>
 
 <h2>More</h2>
 <p><a href="{REPO}">Repository and README</a> ·

@@ -50,3 +50,16 @@ def test_last_ok_check_ignores_failures(tmp_path):
         json.dumps({"source_id": "epa_xact_metals", "status": "error",
                     "fetched_at_utc": "2026-11-28T02:00:00+00:00"}) + "\n")
     assert site.last_ok_check(tmp_path, "epa_xact_metals") == "2026-11-28T01:00:00+00:00"
+
+
+def test_gone_pages_lists_retired_source_with_last_copy(tmp_path):
+    import json
+
+    from konis.site import gone_pages
+    d = tmp_path / "data/raw/army_article_297039/2026-11-28"
+    d.mkdir(parents=True)
+    (d / "page__x.manifest.json").write_text(json.dumps(
+        {"file": "page__x.html", "fetched_at_utc": "2026-11-28T17:45:44+00:00"}))
+    g = gone_pages(tmp_path / "data/raw")
+    assert len(g) == 1 and g[0]["fetched_at_utc"].startswith("2026-11-28T17:45")
+    assert g[0]["archived"].endswith("data/raw/army_article_297039/2026-11-28/page__x.html")

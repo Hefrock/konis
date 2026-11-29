@@ -96,7 +96,8 @@ CSV format · 0007 AirNow curated, network limits · 0008 linked-document harves
 - Tests are offline; write golden tests from real captures for parsers.
 - Times: store UTC (ISO 8601); give Central time alongside where a person reads it.
 - Keep the README plain-language and claim only what the code and data support; put detail
-  here or in an ADR. Re-audit README claims after substantive changes (repo-pincer method).
+  here or in an ADR. Re-audit README claims after substantive changes (repo-pincer method;
+  findings ledger `docs/findings-ledger.json`, checked with the skill's `track_findings.py check`).
 
 ## Stop and ask the owner when
 
