@@ -1,0 +1,16 @@
+{
+  "bytes": 18640,
+  "change_sha256": "db5f6ea141e926f890a6573024b7c50577c992eb870265ce3e577cdc182930b2",
+  "content_type": "text/html; charset=utf-8",
+  "fetched_at_utc": "2026-11-29T18:38:03.064813+00:00",
+  "file": "page__20261129T183803Z__5cee67158163.html",
+  "final_url": "https://www.army.mil/article/297078",
+  "key": "page",
+  "kind": "page",
+  "publisher": "U.S. Army",
+  "run_id": "gh-46296256016-1",
+  "sha256": "5cee6715816353666b096b39540c81ff015bc9566159c8526d20cdfcf29843a3",
+  "source_id": "army_article_297078",
+  "tier": "T1",
+  "url": "https://www.army.mil/article/297078"
+}

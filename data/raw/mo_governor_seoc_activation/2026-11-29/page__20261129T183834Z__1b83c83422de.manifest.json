@@ -1,0 +1,16 @@
+{
+  "bytes": 34192,
+  "change_sha256": "654cc81b83f433b4936611c40c37037bb972ce7bb0f53ea0900aaede87367148",
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at_utc": "2026-11-29T18:38:34.042778+00:00",
+  "file": "page__20261129T183834Z__1b83c83422de.html",
+  "final_url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-activates-state-emergency-operation-center-preparation",
+  "key": "page",
+  "kind": "page",
+  "publisher": "Missouri Governor's Office",
+  "run_id": "gh-46296256016-1",
+  "sha256": "1b83c83422dedd6781b69187a96ede8aa37c89f81098b18d49dbf7d5679d6e8f",
+  "source_id": "mo_governor_seoc_activation",
+  "tier": "T1",
+  "url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-activates-state-emergency-operation-center-preparation"
+}

@@ -1,0 +1,16 @@
+{
+  "bytes": 128200,
+  "change_sha256": "0e2fb116b9c8e83708bbc81853013833a127aeaf47a55771444dac5cf5f85703",
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at_utc": "2026-11-29T18:38:23.523796+00:00",
+  "file": "page__20261129T183823Z__ea1bc958b611.html",
+  "final_url": "https://dnr.mo.gov/iowa-lead-azide-detonation",
+  "key": "page",
+  "kind": "page",
+  "publisher": "Missouri DNR",
+  "run_id": "gh-46296256016-1",
+  "sha256": "ea1bc958b6115beed828ebb38b69666163b6f3513ca9655bd5492ce4797db4e5",
+  "source_id": "mo_dnr_detonation",
+  "tier": "T1",
+  "url": "https://dnr.mo.gov/iowa-lead-azide-detonation"
+}
