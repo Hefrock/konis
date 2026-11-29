@@ -1,0 +1,16 @@
+{
+  "bytes": 55490,
+  "change_sha256": "f40401c8f93203fe24c4a8b09a2fa1e5eff9a04e97e1e443ee145284119ef532",
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at_utc": "2026-11-29T15:08:00.022813+00:00",
+  "file": "page__20261129T150800Z__3a40a448defb.html",
+  "final_url": "https://www.epa.gov/newsreleases/initial-air-monitoring-shows-zero-detection-airborne-lead-following-controlled",
+  "key": "page",
+  "kind": "page",
+  "publisher": "EPA",
+  "run_id": "gh-46276567445-1",
+  "sha256": "3a40a448defb7d46db8b14be8481e379b283ea8019c143bc9f683f7298cf639c",
+  "source_id": "epa_news_initial_air",
+  "tier": "T1",
+  "url": "https://www.epa.gov/newsreleases/initial-air-monitoring-shows-zero-detection-airborne-lead-following-controlled"
+}
