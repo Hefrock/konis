@@ -1,0 +1,125 @@
+[
+  {
+    "fingerprint": "readme:confirmed:findings",
+    "verdict": "confirmed",
+    "title": "Detonation timing, Xact max 0.0102 and 0s, Army model 148/27 sq mi, EA archived, AirNow none SW",
+    "source_refs": [
+      {
+        "file": "README.md",
+        "hash": "d3481533aad9e7a2aa6dffa84cd99defcf7975eb66be2cfb200645af05ad54c0"
+      },
+      {
+        "file": "data/curated/xact_lead.csv",
+        "hash": "6d00cc52d3897132ccb2bc36251e249405dc344f6e9381ca9bcc8d168c86aeba"
+      },
+      {
+        "file": "data/curated/seismic_triggers.csv",
+        "hash": "85aba2fb3c9482d0ff0dfec02541ec11c656af3a6db0b08183e9135329104f27"
+      },
+      {
+        "file": "data/seed/army_model_20261124.csv",
+        "hash": "587227413873b9f40584d45bae032411d225317f8183eaf67083631fb500e787"
+      }
+    ],
+    "last_verified_commit": "1bafa10",
+    "notes": "checked against data 29 Nov"
+  },
+  {
+    "fingerprint": "readme:drift:as-of-date",
+    "verdict": "drift",
+    "title": "Findings section dated 28 Nov (fixed to 29 Nov)",
+    "source_refs": [
+      {
+        "file": "README.md",
+        "hash": "d3481533aad9e7a2aa6dffa84cd99defcf7975eb66be2cfb200645af05ad54c0"
+      },
+      {
+        "file": "data/curated/xact_lead.csv",
+        "hash": "6d00cc52d3897132ccb2bc36251e249405dc344f6e9381ca9bcc8d168c86aeba"
+      }
+    ],
+    "last_verified_commit": "1bafa10",
+    "notes": "re-date when findings change"
+  },
+  {
+    "fingerprint": "readme:drift:capture-frequency",
+    "verdict": "drift",
+    "title": "README said 'about once an hour'; capture is every 30 min since 29 Nov (fixed)",
+    "source_refs": [
+      {
+        "file": "README.md",
+        "hash": "d3481533aad9e7a2aa6dffa84cd99defcf7975eb66be2cfb200645af05ad54c0"
+      },
+      {
+        "file": "docs/external-scheduler.md",
+        "hash": "5135c4051aacb155ebe158953567732184afef4a22fd55e6bdb220d20ed6842e"
+      }
+    ],
+    "last_verified_commit": "1bafa10",
+    "notes": "fixed in this PR"
+  },
+  {
+    "fingerprint": "readme:drift:docs-archive-contents",
+    "verdict": "drift",
+    "title": "docs-archive listed 2 documents; it holds 3 (fixed)",
+    "source_refs": [
+      {
+        "file": "README.md",
+        "hash": "d3481533aad9e7a2aa6dffa84cd99defcf7975eb66be2cfb200645af05ad54c0"
+      }
+    ],
+    "last_verified_commit": "1bafa10",
+    "notes": "release has 3 assets"
+  },
+  {
+    "fingerprint": "readme:drift:every-version",
+    "verdict": "drift",
+    "title": "'keeps every version' vs ADR 0018 text-and-links change detection (fixed)",
+    "source_refs": [
+      {
+        "file": "README.md",
+        "hash": "d3481533aad9e7a2aa6dffa84cd99defcf7975eb66be2cfb200645af05ad54c0"
+      },
+      {
+        "file": "src/konis/capture/engine.py",
+        "hash": "8f5306d579d2d33892c948abc6c15e0bfbcc44bf9007c8dd3c71a1a234039e66"
+      }
+    ],
+    "last_verified_commit": "1bafa10",
+    "notes": "fixed in this PR"
+  },
+  {
+    "fingerprint": "readme:silent:disappeared-page",
+    "verdict": "silent",
+    "title": "Army advisory 297039 vanished; archive copy not surfaced (added to README and status page)",
+    "source_refs": [
+      {
+        "file": "README.md",
+        "hash": "d3481533aad9e7a2aa6dffa84cd99defcf7975eb66be2cfb200645af05ad54c0"
+      },
+      {
+        "file": "src/konis/capture/sources.py",
+        "hash": "f30ca6dd17fbd8b238d41e79af74491a881058925840cfad0be35600da721886"
+      }
+    ],
+    "last_verified_commit": "1bafa10",
+    "notes": "ADR 0018 retired"
+  },
+  {
+    "fingerprint": "readme:silent:end-dates",
+    "verdict": "silent",
+    "title": "Collection end rules (ADR 0003/0017) not in README (added)",
+    "source_refs": [
+      {
+        "file": "README.md",
+        "hash": "d3481533aad9e7a2aa6dffa84cd99defcf7975eb66be2cfb200645af05ad54c0"
+      },
+      {
+        "file": "docs/adr/0017-capture-backstop-90-days.md",
+        "hash": "a90e740c625933826aafdd25e2bc15c57b37e3ee3ba663e6ea40c5d4d1974dd9"
+      }
+    ],
+    "last_verified_commit": "1bafa10",
+    "notes": "added 'How long it runs'"
+  }
+]

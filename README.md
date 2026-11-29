@@ -20,12 +20,16 @@ health and archived documents, updated after every capture.
 ## Why this exists
 
 Agencies publish updates about an event like this on web pages and maps that show only the
-latest version. When a page changes, the earlier version is usually gone. konis keeps every
-version, so anyone can later check what was known, and when.
+latest version. When a page changes, the earlier version is usually gone. konis keeps a copy
+each time the content changes, so anyone can later check what was known, and when.
+
+This has already mattered: the Army's public safety advisory for the detonation
+(army.mil article 297039) stopped loading on 28 November. konis's copy, saved on 25 November,
+is linked from the [status page](https://hefrock.github.io/konis/).
 
 ## What it collects
 
-About once an hour, konis saves a copy of:
+Every 30 minutes, konis checks and saves:
 
 - **Official pages and documents** from the EPA, the U.S. Army, and state agencies in Iowa,
   Illinois and Missouri, including the PDFs they link to (sampling plans, permits, advisories,
@@ -34,14 +38,15 @@ About once an hour, konis saves a copy of:
   plant, the direction the wind was forecast to carry dust.
 - **Regulatory air-quality monitors** (AirNow) and **airport weather** (Burlington and nearby).
 
-Each saved copy is stored as received, with a fingerprint (a SHA-256 hash) that shows it has
+A new copy is saved only when the visible text or links change, not for invisible
+technical changes. Each saved copy is stored as received, with a fingerprint (a SHA-256 hash) that shows it has
 not been altered since; `konis verify` re-checks every fingerprint. Three documented
 exceptions: regional air-quality files are trimmed to the study area, anything that looks
 like a password or access key is blanked out before saving, and files too large for the
 repository are kept on a release page instead (details in [`CLAUDE.md`](CLAUDE.md)).
 Nothing is filled in or smoothed: a gap stays a gap.
 
-## What it has found so far (as of 28 November 2026)
+## What it has found so far (as of 29 November 2026)
 
 - **Detonation time.** About 9:00 a.m. CST on 25 November (15:00 UTC), as the Army states. A
   public seismometer and microphone 37 km away recorded ground motion at 15:00:38 UTC and the
@@ -81,9 +86,19 @@ Everything is in this repository:
 - **Weekly releases** (`data-YYYY-MM-DD`, on the
   [releases page](https://github.com/Hefrock/konis/releases)) are fixed snapshots to cite: each
   has the tables as a zip and a list of every archived file with its fingerprint.
-- Documents too large for the repository (the EPA sampling plan and permit application) are
+- Documents too large for the repository (the EPA sampling plan, the permit application and an
+  Illinois lead booklet) are
   attached to the [`docs-archive`](https://github.com/Hefrock/konis/releases/tag/docs-archive)
   release.
+
+## How long it runs
+
+Every 30 minutes until all of these have happened: three dry days in a row at Burlington
+airport, then a gusty day, and EPA or the Army publishing soil and air laboratory results.
+Then once a day until 30 April 2027, when collection ends. If the lab results have not appeared
+by 23 February 2027 (90 days after the detonation), it drops to once a day anyway. These rules
+were set in advance ([ADR 0003](docs/adr/0003-capture-schedule.md),
+[ADR 0017](docs/adr/0017-capture-backstop-90-days.md)).
 
 ## What konis does not do
 

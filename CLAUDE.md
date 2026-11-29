@@ -87,7 +87,7 @@ CSV format · 0007 AirNow curated, network limits · 0008 linked-document harves
 0009 Xact x wind (run: undefined, no comparison group) · 0010 curated weather ·
 0011 seismic detonation time · 0012 transect by distance (Part A done; Part B live) ·
 0013 Missouri and Army ASC sources, T0 confirmed · 0014 two-in-a-row alerts, Army model seed ·
-0015 weekly data releases · 0016 status page · 0017 90-day capture backstop (proposed) · 0018 page change by visible text, retired sources.
+0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources.
 
 ## Conventions
 
@@ -96,7 +96,8 @@ CSV format · 0007 AirNow curated, network limits · 0008 linked-document harves
 - Tests are offline; write golden tests from real captures for parsers.
 - Times: store UTC (ISO 8601); give Central time alongside where a person reads it.
 - Keep the README plain-language and claim only what the code and data support; put detail
-  here or in an ADR. Re-audit README claims after substantive changes (repo-pincer method).
+  here or in an ADR. Re-audit README claims after substantive changes (repo-pincer method;
+  findings ledger `docs/findings-ledger.json`, checked with the skill's `track_findings.py check`).
 
 ## Stop and ask the owner when
 

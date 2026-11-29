@@ -1,6 +1,6 @@
 # ADR 0017: 90-day backstop for the capture stopping rule
 
-Status: proposed (29 Nov 2026). Takes effect when the owner accepts it. It amends ADR 0003
+Status: accepted (29 Nov 2026, owner). It amends ADR 0003
 going forward only (K8).
 
 ## Context
