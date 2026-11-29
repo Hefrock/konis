@@ -66,9 +66,11 @@ uv run konis verify [--assets-json F]  # re-hash raw files vs manifests (+ docs-
 ## Operations
 
 - **Schedule.** `ingest-live` is scheduled at :07 and :37 and `watchdog` at :52, but GitHub's
-  scheduler has fired only a few times a day since 25 Nov. A backup scheduled task on the
-  owner's account ("konis capture backup", hourly at :01) dispatches `ingest-live` when the
-  last `data: capture` commit is > 45 min old. Remove it once GitHub's schedule is reliable.
+  scheduler fires only a few times a day. Since 29 Nov an external cron (cron-job.org, owner's
+  account) dispatches `ingest-live` at :07 and :37 with a fine-grained token (Actions write, this
+  repo only, expires 27 Feb 2027); setup in `docs/external-scheduler.md`. The earlier hourly Claude
+  backup task is disabled. When the stopping rule (ADR 0003) is met, pause that job and revoke
+  the token.
 - **Alerts.** `capture-failure` issues open after two consecutive failed runs and close after
   two consecutive successes. `resuspension-episode` issues open when an ADR 0012 Part B episode
   completes. `capture stale` comes from the watchdog.
