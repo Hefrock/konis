@@ -29,6 +29,8 @@ class Source:
     must_contain: tuple[str, ...] = ()
     note: str = ""
     params: dict = field(default_factory=dict)
+    # non-empty: no longer fetched (reason and date); archived copies stay in data/raw
+    retired: str = ""
 
 
 SOURCES: tuple[Source, ...] = (
@@ -71,7 +73,9 @@ SOURCES: tuple[Source, ...] = (
            publisher="Iowa HHS", must_contain=("lead",)),
     *(
         Source(f"army_article_{n}", "page", f"https://www.army.mil/article/{n}",
-               publisher="U.S. Army", must_contain=("lead", "ammunition"))
+               publisher="U.S. Army", must_contain=("lead", "ammunition"),
+               retired=("HTTP 404 on every fetch since 28 Nov 2026; earlier copies archived "
+                        "(Issue #14, ADR 0018)") if n == 297039 else "")
         for n in (297039, 297076, 297078, 297079, 297080)
     ),
     *(

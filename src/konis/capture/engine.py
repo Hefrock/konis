@@ -14,6 +14,8 @@ import re
 import time
 from collections import defaultdict
 from datetime import UTC, datetime, timedelta
+from html.parser import HTMLParser
+from typing import ClassVar
 from urllib.parse import urlparse
 
 import requests
@@ -100,6 +102,48 @@ def normalize_page(body: bytes) -> bytes:
     return body
 
 
+class _TextLinks(HTMLParser):
+    """Visible text plus link targets of an HTML page (ADR 0018)."""
+
+    SKIP: ClassVar[set[str]] = {"script", "style", "noscript", "template", "svg"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.text: list[str] = []
+        self.links: set[str] = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.depth += 1
+        elif tag == "a" or tag == "iframe":
+            for k, v in attrs:
+                if k in ("href", "src") and v:
+                    self.links.add(normalize_page(v.strip().encode()).decode("utf-8", "replace"))
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self.depth:
+            self.depth -= 1
+
+    def handle_data(self, data):
+        if not self.depth:
+            self.text.append(data)
+
+
+def page_fingerprint(body: bytes) -> bytes:
+    """What counts as a change for a web page (ADR 0018): its visible text (whitespace
+    collapsed) and the set of link targets, ignoring scripts, styles, nonces, element ids
+    and cache-busting URLs. The raw page is still stored whole when this changes (K1)."""
+    p = _TextLinks()
+    try:
+        p.feed(body.decode("utf-8", "replace"))
+        p.close()
+    except Exception:  # noqa: BLE001 - malformed HTML: fall back to byte-level normalization
+        return normalize_page(body)
+    text = " ".join(" ".join(p.text).split())
+    return (text + "\n" + "\n".join(sorted(p.links)) + "\n").encode()
+
+
 def fetch_page(http: Http, src: Source, now: datetime):
     r = http.get(src.url)
     body = r.content
@@ -108,7 +152,7 @@ def fetch_page(http: Http, src: Source, now: datetime):
     low = body.lower()
     if src.must_contain and not any(k.encode() in low for k in src.must_contain):
         raise CaptureError("empty", f"none of {src.must_contain} found (placeholder page?)", 200)
-    return [("page", body, {"_change_bytes": normalize_page(body),
+    return [("page", body, {"_change_bytes": page_fingerprint(body),
                             "content_type": r.headers.get("Content-Type", ""),
                             "final_url": r.url})]
 
@@ -308,7 +352,7 @@ def run_capture(run_id: str, store: RawStore | None = None, only: list[str] | No
     http = http or Http()
     outcomes: list[Outcome] = []
     for src in all_sources():
-        if only and src.source_id not in only:
+        if src.retired or (only and src.source_id not in only):
             continue
         t = now or datetime.now(UTC)
         stamp = t.isoformat()

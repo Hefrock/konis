@@ -1,5 +1,6 @@
 import json
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 
@@ -179,3 +180,36 @@ def test_arcgis_full_then_delta_then_full_on_edit_and_new_day(tmp_path):
     t2 = T.replace(day=26)
     items = fetch_arcgis_layer(_layer_http(_feats(1, 2, 3, v=9), 3), src, t2, store=st)
     assert items[0][0] == "full"
+
+
+# ADR 0018: page change detection by visible text and links, from real captures (raw is
+# immutable, K1). These two Iowa HHS copies differ only in nonces, element ids and scripts.
+_HHS = sorted(Path(__file__).resolve().parents[1].glob("data/raw/iowa_hhs_lead/*/*.html"))
+
+
+def test_page_fingerprint_ignores_page_noise_in_real_captures():
+    if len(_HHS) < 2:
+        pytest.skip("real captures not present")
+    from konis.capture.engine import page_fingerprint
+    a, b = _HHS[0].read_bytes(), _HHS[-1].read_bytes()
+    assert a != b
+    assert page_fingerprint(a) == page_fingerprint(b)
+    assert b"lead" in page_fingerprint(a).lower()
+
+
+def test_page_fingerprint_sees_text_and_link_changes():
+    from konis.capture.engine import page_fingerprint
+    base = b'<html><head><script>var t=1;</script></head><body><p id="x1">Lead  advisory</p>' \
+           b'<a href="/a.pdf?v=1">A</a></body></html>'
+    noise = base.replace(b"var t=1", b"var t=2").replace(b'id="x1"', b'id="x2"') \
+                .replace(b"?v=1", b"?v=9").replace(b"Lead  advisory", b"Lead\n advisory")
+    assert page_fingerprint(base) == page_fingerprint(noise)
+    assert page_fingerprint(base) != page_fingerprint(base.replace(b"advisory", b"update"))
+    assert page_fingerprint(base) != page_fingerprint(
+        base.replace(b"</body>", b'<a href="/results.pdf">Results</a></body>'))
+
+
+def test_retired_source_is_not_fetched():
+    from konis.capture.sources import SOURCES
+    retired = [s.source_id for s in SOURCES if s.retired]
+    assert retired == ["army_article_297039"]
