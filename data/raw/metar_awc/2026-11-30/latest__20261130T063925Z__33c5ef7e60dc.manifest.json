@@ -1,0 +1,20 @@
+{
+  "bytes": 7716,
+  "change_sha256": "33c5ef7e60dca554a19e029f28b6fd5f3fec410d92a89a6fb76242578f615c77",
+  "fetched_at_utc": "2026-11-30T06:39:25.227891+00:00",
+  "file": "latest__20261130T063925Z__33c5ef7e60dc.json",
+  "key": "latest",
+  "kind": "json",
+  "params": {
+    "format": "json",
+    "hours": "3",
+    "ids": "KBRL,KMLI,KOTM,KIRK,KUIN"
+  },
+  "publisher": "NOAA Aviation Weather Center",
+  "records": 16,
+  "run_id": "gh-46367606736-1",
+  "sha256": "33c5ef7e60dca554a19e029f28b6fd5f3fec410d92a89a6fb76242578f615c77",
+  "source_id": "metar_awc",
+  "tier": "T1",
+  "url": "https://aviationweather.gov/api/data/metar"
+}
