@@ -1,4 +1,16 @@
 {
+  "delta": {
+    "change_sha256": "2ceafcbae12a12d10943f7b5dd9731ac23a2dcb9f34de4cc8742a41753614e94",
+    "fetched_at_utc": "2026-12-01T06:08:26.984379+00:00",
+    "file": "epa_soil_nonstructure/2026-12-01/delta__20261201T060826Z__2ceafcbae12a.json",
+    "sha256": "2ceafcbae12a12d10943f7b5dd9731ac23a2dcb9f34de4cc8742a41753614e94",
+    "state": {
+      "count": 61,
+      "data_last_edit_ms": 1796061776028,
+      "day": "2026-12-01",
+      "max_oid": 61
+    }
+  },
   "full": {
     "change_sha256": "4cd7157e555a6fd5ce0890bfa529c73f6bfb477252e48169b250bf62379a48e9",
     "fetched_at_utc": "2026-12-01T05:38:25.589537+00:00",

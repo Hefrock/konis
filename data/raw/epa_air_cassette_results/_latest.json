@@ -1,4 +1,16 @@
 {
+  "delta": {
+    "change_sha256": "d8d9d97966167bb942436b49af56e6162ee8a43d2c6e0bd79b6203d0a6f44dfc",
+    "fetched_at_utc": "2026-12-01T06:07:41.966342+00:00",
+    "file": "epa_air_cassette_results/2026-12-01/delta__20261201T060741Z__d8d9d9796616.json",
+    "sha256": "d8d9d97966167bb942436b49af56e6162ee8a43d2c6e0bd79b6203d0a6f44dfc",
+    "state": {
+      "count": 39,
+      "data_last_edit_ms": 1796005029014,
+      "day": "2026-12-01",
+      "max_oid": 39
+    }
+  },
   "full": {
     "change_sha256": "f94e57f5be5af3fbcb8538cbff1c24d7779f6693e18d746c04ce5d826f280946",
     "fetched_at_utc": "2026-12-01T05:37:40.593751+00:00",
