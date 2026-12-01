@@ -1,0 +1,14 @@
+{
+  "full": {
+    "change_sha256": "d462233e383225c57dcd3979e0af07fb997acc07baad6abb818d483721d44d67",
+    "fetched_at_utc": "2026-12-01T05:37:55.589116+00:00",
+    "file": "epa_water_sampling/2026-12-01/full__20261201T053755Z__d462233e3832.json",
+    "sha256": "d462233e383225c57dcd3979e0af07fb997acc07baad6abb818d483721d44d67",
+    "state": {
+      "count": 69,
+      "data_last_edit_ms": 1795914798147,
+      "day": "2026-12-01",
+      "max_oid": 135
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "bytes": 12711,
+  "change_sha256": "4ba9e65a45848443681d190109534de6697ae63b4b9facc01c6624cae9323bf0",
+  "data_last_edit_ms": 1795636914245,
+  "feature_count_total": 66,
+  "fetched_at_utc": "2026-12-01T05:38:10.581393+00:00",
+  "fields": [
+    "OBJECTID_1",
+    "Sample_Start_Date_Time",
+    "GlobalID"
+  ],
+  "file": "full__20261201T053810Z__4ba9e65a4584.json",
+  "key": "full",
+  "kind": "arcgis_layer",
+  "mode": "full",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-46584261110-1",
+  "sha256": "4ba9e65a45848443681d190109534de6697ae63b4b9facc01c6624cae9323bf0",
+  "source_id": "epa_soil_sampling",
+  "state": {
+    "count": 66,
+    "data_last_edit_ms": 1795636914245,
+    "day": "2026-12-01",
+    "max_oid": 66
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/IAAAP_Soil_Sampling_Location/FeatureServer/0"
+}

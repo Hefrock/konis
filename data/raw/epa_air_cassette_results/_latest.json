@@ -1,0 +1,14 @@
+{
+  "full": {
+    "change_sha256": "f94e57f5be5af3fbcb8538cbff1c24d7779f6693e18d746c04ce5d826f280946",
+    "fetched_at_utc": "2026-12-01T05:37:40.593751+00:00",
+    "file": "epa_air_cassette_results/2026-12-01/full__20261201T053740Z__f94e57f5be5a.json",
+    "sha256": "f94e57f5be5af3fbcb8538cbff1c24d7779f6693e18d746c04ce5d826f280946",
+    "state": {
+      "count": 39,
+      "data_last_edit_ms": 1796005029014,
+      "day": "2026-12-01",
+      "max_oid": 39
+    }
+  }
+}

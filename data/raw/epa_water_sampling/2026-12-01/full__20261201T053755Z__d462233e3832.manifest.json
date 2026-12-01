@@ -1,0 +1,32 @@
+{
+  "bytes": 18206,
+  "change_sha256": "d462233e383225c57dcd3979e0af07fb997acc07baad6abb818d483721d44d67",
+  "data_last_edit_ms": 1795914798147,
+  "feature_count_total": 69,
+  "fetched_at_utc": "2026-12-01T05:37:55.589116+00:00",
+  "fields": [
+    "External_Sample_Number",
+    "Latitude",
+    "Longitude",
+    "RN",
+    "Result_Units",
+    "Date_Collected",
+    "Results_Text"
+  ],
+  "file": "full__20261201T053755Z__d462233e3832.json",
+  "key": "full",
+  "kind": "arcgis_layer",
+  "mode": "full",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-46584261110-1",
+  "sha256": "d462233e383225c57dcd3979e0af07fb997acc07baad6abb818d483721d44d67",
+  "source_id": "epa_water_sampling",
+  "state": {
+    "count": 69,
+    "data_last_edit_ms": 1795914798147,
+    "day": "2026-12-01",
+    "max_oid": 135
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/IAAAP_Water_Sampling_Locations/FeatureServer/0"
+}
