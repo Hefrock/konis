@@ -52,7 +52,7 @@ def cmd_guard(a) -> int:
 
 def cmd_parse(a) -> int:
     """Rebuild every curated table from raw and logs (K3)."""
-    from konis.parse import airnow, health, weather, xact
+    from konis.parse import airnow, health, sampling, weather, xact
     x = xact.build()
     print("wrote", xact.write(x), len(x), "rows")
     print(xact.summary(x))
@@ -60,11 +60,13 @@ def cmd_parse(a) -> int:
     print("wrote", airnow.write(n), len(n), "rows")
     w = weather.build()
     print("wrote", weather.write(w), len(w), "rows")
+    sp = sampling.build()
+    print("wrote", sampling.write(sp), len(sp), "rows")
     h = health.build()
     print("wrote", health.write(h), len(h), "rows")
     if a.check:  # determinism: a second rebuild must be identical
         if not (xact.build().equals(x) and airnow.build().equals(n) and weather.build().equals(w)
-                and health.build().equals(h)):
+                and sampling.build().equals(sp) and health.build().equals(h)):
             print("REBUILD NOT DETERMINISTIC")
             return 1
         print("rebuild deterministic")

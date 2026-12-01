@@ -53,3 +53,5 @@ change (39 stored iepa_updates versions were 1 distinct page); army_article_2970
 1 Dec: found 4 EPA result layers not captured (air cassettes 39 "NON DETECT", water 64 ND + 5 pending,
 soil 66 submissions, 61 non-structure soil points); added as sources (ADR 0019). Owner to decide
 whether ADR 0003 condition 3 (soil and air lab results published) is met. KBRL 29 Nov wet, 30 Nov dry.
+1 Dec: curated epa_sampling_results table and status-page section (ADR 0020); EPA request redrafted
+for detection limits, background values and pending results.

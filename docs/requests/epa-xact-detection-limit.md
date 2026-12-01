@@ -1,53 +1,75 @@
-# Draft request: EPA Region 7, IAAAP Xact data
+# Draft request: EPA Region 7, IAAAP monitoring and sampling results
 
-Status: draft for the owner to send (updated 28 Nov 2026). Not sent by any automated process.
+Status: draft for the owner to send (updated 1 Dec 2026). No automated process sends it.
+
 Suggested channel: the contact listed on EPA's response site
-(https://response.epa.gov/site/site_profile.aspx?site_id=17211) or EPA Region 7 public
-information. Record the date sent and any reply in docs/BLOCKERS.md.
+(https://response.epa.gov/site/site_profile.aspx?site_id=17211), or EPA Region 7 public
+information. Record the date sent and any reply in `docs/BLOCKERS.md`.
 
-Facts behind the questions (from konis's archive, for the sender; not part of the message):
-- Public Xact layer, gaps over 3 h (checked 28 Nov 03:28 UTC): 26 Nov 02:40 -> 12:28 UTC
-  (9.8 h); 26 Nov 21:39 -> 27 Nov 13:21 UTC (15.7 h, then one isolated reading at AS03);
-  nothing since 27 Nov 13:21 UTC. First reading 25 Nov 13:00 UTC.
-- All four stations (AS01-AS04) lie 232-235° from the site, 6-44 km away.
-- The viewer formats values to one decimal place; the highest value so far is 0.0102 µg/m³.
+Facts behind the questions. These are from konis's archive, for the sender, and are not part of
+the message.
+- **Xact real-time monitors:** no new readings since 27 Nov 13:21 UTC (7:21 a.m. CST). Earlier
+  gaps of 9.8 h and 15.7 h on 26-27 Nov.
+  - The highest reported value is 0.0102 µg/m³.
+  - The viewer shows one decimal place.
+  - All four stations lie 232-235° from the site, 6-44 km away.
+- **Sampling layers**, archived since 1 Dec 05:37 UTC (`data/curated/epa_sampling_results.csv`):
+  - `Air_Cassette_Sample_Results`: 39 locations, all "NON DETECT" (field
+    `During_Event_Sample_Result`; no units or limit on the layer).
+  - `IAAAP_Water_Sampling_Locations`: 69 locations; 64 "NON DETECT" (units "ug/L") and 5
+    "Pending Sampling on 11/28/26".
+  - `Non_Structures_Soils_Locations`: 61 locations; 57 with result available and "below
+    background", 4 pending. No numeric result or background value on the layer.
+  - `IAAAP_Soil_Sampling_Location`: 66 soil submissions, with time and location only.
+- **Not yet in the public web map.** None of these four layers is in the web map behind the
+  public viewer (`55521a18…`), which still shows only the Xact and air-station layers. The
+  viewer has unpublished "Sample Viewer v2-v4" pages.
+- **Army figure.** The Army's 24 Nov advisory cites 0.18 µg/m³ as an "air sampling method
+  detection limit".
 
 ---
 
-Subject: Questions about the IAAAP Response Data Viewer (Xact lead results)
+Subject: Questions about the IAAAP sampling results and real-time air data
 
 Hello,
 
 I maintain an independent, public archive of the information EPA has published about the
-25 November 2026 lead azide detonation at the Iowa Army Ammunition Plant. To describe the
-Xact lead results on the IAAAP Response Data Viewer accurately, could you clarify:
+25 November 2026 lead azide detonation at the Iowa Army Ammunition Plant. Thank you for posting
+the air-filter, water and soil results on your response maps. To describe them accurately,
+could you clarify the following?
 
-**Monitoring status**
-1. Is Xact monitoring still running? The public layer has shown no new readings since
+**Interpreting the results**
+1. **Air filters.** What is the detection or reporting limit for lead in the air-filter
+   (cassette) results reported as "NON DETECT"? Please give it in µg/m³ if possible, with the
+   sampling period it applies to. Is it the 0.18 µg/m³ figure cited in the Army's 24 November
+   advisory?
+2. **Water.** What is the reporting limit, in µg/L, behind the "NON DETECT" water results?
+3. **Soil.** For soil marked "below background":
+   - what background level was used, and how was it set (for example, from the pre-detonation
+     baseline samples)?
+   - will the measured soil concentrations be published?
+4. **Status.** Are these results preliminary, or validated? May they be revised?
+
+**What is still to come**
+5. When do you expect to publish:
+   - the pending water samples (listed as "Pending Sampling on 11/28/26") and the 4 pending
+     soil locations?
+   - results from the dust-wipe or structure sampling described in the project's QAPP?
+6. Will the results be added to the public viewer or offered as a download? Currently they
+   appear on map layers that are not yet in the viewer's web map.
+
+**Real-time air monitoring (Xact)**
+7. Is Xact monitoring still running? The public layer has shown no new readings since
    27 November at about 13:21 UTC (7:21 a.m. CST). If monitoring has ended, on what date did
-   it end, and will the remaining results be published?
-2. The layer also had gaps of about 10 and 16 hours on 26-27 November before readings
-   resumed. Were those instrument downtime, or are results uploaded in batches that may
-   still arrive?
+   it end?
+8. What is the detection limit for lead in the Xact readings? Does a value of 0 mean "below the
+   detection limit"?
+9. What averaging interval does each Xact reading represent? Does `Mon_Date_Time` (UTC) mark
+   the start or the end of that interval?
 
-**Interpreting the values**
-3. What is the detection limit (or reporting limit) for lead in these readings? Does a
-   value of 0 mean "below the detection limit"?
-4. What averaging or sampling interval does each reading represent?
-5. Is `Mon_Date_Time` recorded in UTC, and does it mark the start or the end of the
-   sampling interval?
-6. Are these results preliminary? May they later be revised or replaced by validated data?
-7. The Army's 24 November public advisory cites 0.18 µg/m³ as an "air sampling method
-   detection limit". Does that figure apply to the Xact readings, and if not, which
-   method does it refer to?
-
-**Other results**
-8. When does EPA expect to publish the results of the air-filter, soil, dust-wipe and water
-   sampling described in the project's QAPP, and where will they appear?
-
-The viewer displays concentrations to one decimal place, so readings such as 0.01 µg/m³
-appear as 0.0. Knowing the detection limit would help readers interpret those values
-correctly.
+The viewer displays Xact concentrations to one decimal place, so readings such as 0.01 µg/m³
+appear as 0.0. The detection limits would help readers interpret both the "NON DETECT" labels
+and those small values correctly.
 
 Thank you,
 [name]

@@ -122,6 +122,37 @@ def documents(raw: Path) -> list[dict]:
     return sorted(docs.values(), key=lambda d: d["fetched_at_utc"], reverse=True)
 
 
+MEDIUM_LABELS = {"air_filter": "Air filters (during the event)", "water": "Water",
+                 "soil_nonstructure": "Soil, away from buildings",
+                 "soil_submission": "Soil samples submitted"}
+
+
+def lab_results(curated: Path) -> list[dict]:
+    """Current EPA sampling results per medium, counted by EPA's own labels (ADR 0020)."""
+    rows = [r for r in _rows(curated / "epa_sampling_results.csv")
+            if not r["superseded_at_utc"] and not r["removed_at_utc"]]
+    out = []
+    for medium, label in MEDIUM_LABELS.items():
+        sub = [r for r in rows if r["medium"] == medium]
+        if not sub:
+            continue
+        counts: dict[str, int] = {}
+        for r in sub:
+            if medium == "soil_nonstructure":
+                k = ("below background" if r["below_background"] == "Yes" else
+                     "pending" if r["below_background"] == "Pending" else
+                     f'below background: {r["below_background"]}')
+            elif medium == "soil_submission":
+                k = "no result on this layer"
+            else:
+                k = r["result_text"] or "(blank)"
+            counts[k] = counts.get(k, 0) + 1
+        out.append({"label": label, "n": len(sub),
+                    "counts": sorted(counts.items(), key=lambda kv: -kv[1]),
+                    "updated": max(r["first_seen_fetched_at_utc"] for r in sub)})
+    return out
+
+
 def gone_pages(raw: Path, logs: Path | None = None) -> list[dict]:
     """Sources retired because the publisher removed the page (ADR 0018), with the last
     archived copy. Reads the source registry and raw manifests only."""
@@ -231,6 +262,7 @@ def build(out: Path, root: Path = Path(".")) -> Path:
     latest = latest_capture(raw)
     docs = documents(raw)
     gone = gone_pages(raw, root / "data/capture_log")
+    labs = lab_results(curated)
     hrows = [r for r in hrows if r["source_id"] not in {g["source_id"] for g in gone}]
     seed = _rows(root / "data/seed/army_model_20261124.csv")
     area = {r["quantity"]: r["value"] for r in seed}
@@ -253,6 +285,19 @@ def build(out: Path, root: Path = Path(".")) -> Path:
         f'<td>{_e(d["publisher"])}</td><td>{_e(d["fetched_at_utc"][:16].replace("T", " "))}</td>'
         f'<td><a href="{_e(d["archived"])}">archived copy</a></td></tr>' for d in docs)
 
+    labs_html = "" if not labs else (
+        "<h2>EPA laboratory results</h2><p>As EPA published them on its sampling maps, "
+        "counted by EPA's own labels. The maps do not give the detection limits behind "
+        "&ldquo;NON DETECT&rdquo; or the background levels behind &ldquo;below "
+        "background&rdquo;. konis has archived these maps since 1 December 2026; earlier "
+        "versions were not captured.</p>"
+        '<div class="tablewrap"><table><tr><th>What was sampled</th>'
+        "<th>As published</th><th>Last change archived (UTC)</th></tr>" + "".join(
+            f'<tr><td>{_e(x["label"])} ({x["n"]})</td><td>'
+            + "<br>".join(f"{n} {_e(k)}" for k, n in x["counts"])
+            + f'</td><td>{_e(x["updated"][:16].replace("T", " "))}</td></tr>' for x in labs)
+        + f'</table></div><p class="muted">Data table: <a href="{BLOB}/data/curated/'
+        'epa_sampling_results.csv">epa_sampling_results.csv</a>.</p>')
     gone_html = "" if not gone else (
         "<h2>Pages that have disappeared</h2><p>Official pages that stopped loading after konis "
         "archived them. &ldquo;Last loaded&rdquo; is the last time the page opened; it had not "
@@ -304,6 +349,7 @@ Grey points are readings EPA reported as 0; blue stems are readings reported abo
 decimal place and shows these values as 0.0. Data table:
 <a href="{BLOB}/data/curated/xact_lead.csv">xact_lead.csv</a>.</p>
 
+{labs_html}
 <h2>Capture health{f", {day}" if day else ""}</h2>
 <p>{"All sources captured in every run so far today." if not failing else
 f"{len(failing)} source(s) had at least one failed run today; a single failure is usually a "
