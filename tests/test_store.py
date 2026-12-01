@@ -184,7 +184,10 @@ def test_arcgis_full_then_delta_then_full_on_edit_and_new_day(tmp_path):
 
 # ADR 0018: page change detection by visible text and links, from real captures (raw is
 # immutable, K1). These two Iowa HHS copies differ only in nonces, element ids and scripts.
-_HHS = sorted(Path(__file__).resolve().parents[1].glob("data/raw/iowa_hhs_lead/*/*.html"))
+# Pinned to captures made before 1 Dec 2026: the live page really changed on 1 Dec (a notice
+# banner was removed), so "first vs latest" is not a stable noise-only pair.
+_HHS = sorted(p for p in Path(__file__).resolve().parents[1].glob(
+    "data/raw/iowa_hhs_lead/2026-11-2*/*.html"))
 
 
 def test_page_fingerprint_ignores_page_noise_in_real_captures():
@@ -215,7 +218,10 @@ def test_retired_source_is_not_fetched():
     assert retired == ["army_article_297039"]
 
 
-_ARMY = sorted(Path(__file__).resolve().parents[1].glob("data/raw/army_article_297080/*/*.html"))
+# Pinned to the last two captures before the sidebar fix (1 Dec 2026 17:09 UTC); later copies
+# could reflect a real article change.
+_ARMY = sorted(p for p in Path(__file__).resolve().parents[1].glob(
+    "data/raw/army_article_297080/*/*.html") if p.name < "page__20261201T1700")
 
 
 def test_army_top_stories_sidebar_is_ignored_in_real_captures():
@@ -223,6 +229,7 @@ def test_army_top_stories_sidebar_is_ignored_in_real_captures():
         pytest.skip("real captures not present")
     from konis.capture.engine import page_fingerprint
     a, b = _ARMY[-2].read_bytes(), _ARMY[-1].read_bytes()
+    assert a != b
     assert page_fingerprint(a) == page_fingerprint(b)
     assert b"Disposition Map" in page_fingerprint(b)
 
