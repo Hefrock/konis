@@ -213,3 +213,25 @@ def test_retired_source_is_not_fetched():
     from konis.capture.sources import SOURCES
     retired = [s.source_id for s in SOURCES if s.retired]
     assert retired == ["army_article_297039"]
+
+
+_ARMY = sorted(Path(__file__).resolve().parents[1].glob("data/raw/army_article_297080/*/*.html"))
+
+
+def test_army_top_stories_sidebar_is_ignored_in_real_captures():
+    if len(_ARMY) < 2:
+        pytest.skip("real captures not present")
+    from konis.capture.engine import page_fingerprint
+    a, b = _ARMY[-2].read_bytes(), _ARMY[-1].read_bytes()
+    assert page_fingerprint(a) == page_fingerprint(b)
+    assert b"Disposition Map" in page_fingerprint(b)
+
+
+def test_skipped_class_block_handles_nesting():
+    from konis.capture.engine import page_fingerprint
+    page = (b'<div class="main"><p>Advisory text</p></div><div class="top-stories">'
+            b'<div><a href="/x">Story {n}</a></div><p>more {n}</p></div><p>Footer</p>')
+    a, b = page.replace(b"{n}", b"1"), page.replace(b"{n}", b"2")
+    assert page_fingerprint(a) == page_fingerprint(b)
+    fp = page_fingerprint(a)
+    assert b"Advisory text" in fp and b"Footer" in fp and b"Story" not in fp

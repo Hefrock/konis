@@ -53,3 +53,12 @@ Separately, `army_article_297039` has returned HTTP 404 on every fetch since 28 
   scripts, are not stored. They are not content.
 - Issue #14 is closed. It cannot close automatically, because the alert rule needs two
   successful runs and a retired source has no runs.
+
+## Note (1 Dec 2026): skipped site-wide blocks
+
+army.mil article pages carry a rotating "TOP STORIES" sidebar (`<div class="top-stories">`) of
+unrelated Army news. It caused 2-8 new copies a day of unchanged articles. The fingerprint
+now also skips blocks whose class is in `_TextLinks.SKIP_CLASSES` (currently `top-stories`).
+Against the real captures, each of the four watched Army articles collapses to a single distinct
+version, and the article text and captions are kept. The first run after the change stores each
+Army article once more.
