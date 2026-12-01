@@ -50,3 +50,6 @@ original file (sha256 matches its 26 Nov manifest) and allowed `*.mseed` under d
 29 Nov: external cron (cron-job.org) dispatches ingest-live at :07/:37; Claude backup disabled.
 ADR 0017 (proposed) 90-day backstop. ADR 0018: pages change only when visible text or links
 change (39 stored iepa_updates versions were 1 distinct page); army_article_297039 retired (404).
+1 Dec: found 4 EPA result layers not captured (air cassettes 39 "NON DETECT", water 64 ND + 5 pending,
+soil 66 submissions, 61 non-structure soil points); added as sources (ADR 0019). Owner to decide
+whether ADR 0003 condition 3 (soil and air lab results published) is met. KBRL 29 Nov wet, 30 Nov dry.
