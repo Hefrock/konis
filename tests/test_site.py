@@ -63,3 +63,20 @@ def test_gone_pages_lists_retired_source_with_last_copy(tmp_path):
     g = gone_pages(tmp_path / "data/raw")
     assert len(g) == 1 and g[0]["fetched_at_utc"].startswith("2026-11-28T17:45")
     assert g[0]["archived"].endswith("data/raw/army_article_297039/2026-11-28/page__x.html")
+
+
+def test_lab_results_counts_current_rows_by_label(tmp_path):
+    from konis.site import lab_results
+    p = tmp_path / "epa_sampling_results.csv"
+    p.write_text(
+        "medium,result_text,below_background,superseded_at_utc,removed_at_utc,"
+        "first_seen_fetched_at_utc\n"
+        "water,NON DETECT,,,,2026-12-01T05:37:00+00:00\n"
+        "water,Pending,,2026-12-02T00:00:00+00:00,,2026-12-01T05:37:00+00:00\n"
+        "water,NON DETECT,,,,2026-12-02T00:00:00+00:00\n"
+        "soil_nonstructure,,Yes,,,2026-12-01T05:38:00+00:00\n"
+        "soil_nonstructure,,Pending,,,2026-12-01T05:38:00+00:00\n")
+    out = {x["label"]: x for x in lab_results(tmp_path)}
+    assert out["Water"]["counts"] == [("NON DETECT", 2)] and out["Water"]["n"] == 2
+    assert dict(out["Soil, away from buildings"]["counts"]) == {"below background": 1,
+                                                                "pending": 1}
