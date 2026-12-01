@@ -146,33 +146,33 @@ date_utc,source_id,runs,runs_ok,runs_failed,stored,unchanged,empty,error,blocked
 2026-11-30,mo_governor_post_detonation,50,50,0,0,50,0,0,0,,health/1
 2026-11-30,mo_governor_public_animal_health,50,50,0,0,50,0,0,0,,health/1
 2026-11-30,mo_governor_seoc_activation,50,50,0,0,50,0,0,0,,health/1
-2026-12-01,airnow_hourly,34,34,0,35,135,0,0,0,,health/1
-2026-12-01,army_article_297076,34,32,2,14,18,0,0,2,HTTP 403,health/1
-2026-12-01,army_article_297078,34,32,2,8,24,0,0,2,HTTP 403,health/1
-2026-12-01,army_article_297079,34,32,2,7,25,0,0,2,HTTP 403,health/1
-2026-12-01,army_article_297080,34,32,2,11,21,0,0,2,HTTP 403,health/1
-2026-12-01,army_asc_updates,34,32,2,0,32,0,0,2,HTTP 403,health/1
-2026-12-01,epa_air_cassette_results,22,22,0,2,20,0,0,0,,health/1
-2026-12-01,epa_air_stations,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,epa_news_initial_air,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,epa_osc_documents,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,epa_osc_site,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,epa_soil_nonstructure,22,22,0,2,20,0,0,0,,health/1
-2026-12-01,epa_soil_sampling,22,22,0,2,20,0,0,0,,health/1
-2026-12-01,epa_viewer_experience,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,epa_viewer_webmap,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,epa_water_sampling,22,22,0,2,20,0,0,0,,health/1
-2026-12-01,epa_xact_metals,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,iem_asos,34,34,0,1,67,0,0,0,,health/1
-2026-12-01,iepa_pdf_77827,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,iepa_pdf_78382,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,iepa_updates,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,iowa_hhs_lead,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,iowa_hsemd_resources,34,34,0,0,34,0,0,0,,health/1
+2026-12-01,airnow_hourly,35,35,0,36,139,0,0,0,,health/1
+2026-12-01,army_article_297076,35,33,2,15,18,0,0,2,HTTP 403,health/1
+2026-12-01,army_article_297078,35,33,2,8,25,0,0,2,HTTP 403,health/1
+2026-12-01,army_article_297079,35,33,2,7,26,0,0,2,HTTP 403,health/1
+2026-12-01,army_article_297080,35,33,2,11,22,0,0,2,HTTP 403,health/1
+2026-12-01,army_asc_updates,35,33,2,0,33,0,0,2,HTTP 403,health/1
+2026-12-01,epa_air_cassette_results,23,23,0,2,21,0,0,0,,health/1
+2026-12-01,epa_air_stations,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,epa_news_initial_air,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,epa_osc_documents,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,epa_osc_site,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,epa_soil_nonstructure,23,23,0,2,21,0,0,0,,health/1
+2026-12-01,epa_soil_sampling,23,23,0,2,21,0,0,0,,health/1
+2026-12-01,epa_viewer_experience,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,epa_viewer_webmap,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,epa_water_sampling,23,23,0,2,21,0,0,0,,health/1
+2026-12-01,epa_xact_metals,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,iem_asos,35,35,0,1,69,0,0,0,,health/1
+2026-12-01,iepa_pdf_77827,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,iepa_pdf_78382,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,iepa_updates,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,iowa_hhs_lead,35,35,0,1,34,0,0,0,,health/1
+2026-12-01,iowa_hsemd_resources,35,35,0,0,35,0,0,0,,health/1
 2026-12-01,linked_docs,5,5,0,0,62,0,0,0,,health/1
-2026-12-01,metar_awc,34,34,0,18,16,0,0,0,,health/1
-2026-12-01,mo_dnr_detonation,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,mo_governor_new_details,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,mo_governor_post_detonation,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,mo_governor_public_animal_health,34,34,0,0,34,0,0,0,,health/1
-2026-12-01,mo_governor_seoc_activation,34,34,0,0,34,0,0,0,,health/1
+2026-12-01,metar_awc,35,35,0,18,17,0,0,0,,health/1
+2026-12-01,mo_dnr_detonation,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,mo_governor_new_details,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,mo_governor_post_detonation,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,mo_governor_public_animal_health,35,35,0,0,35,0,0,0,,health/1
+2026-12-01,mo_governor_seoc_activation,35,35,0,0,35,0,0,0,,health/1
