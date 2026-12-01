@@ -1,5 +1,22 @@
 [
   {
+    "fingerprint": "readme:confirmed:epa-lab-results",
+    "verdict": "confirmed",
+    "title": "EPA lab results bullet (39/39 air ND; 64/69 water ND, 5 pending; 57/61 soil below background) matches archived raw 1 Dec",
+    "source_refs": [
+      {
+        "file": "README.md",
+        "hash": "b8e5afc08a2e3951f1d7c0435042d4c912e42c2c03f17bf1818a4281305b996d"
+      },
+      {
+        "file": "src/konis/capture/sources.py",
+        "hash": "40927ef7174eb0e41f10bebce92eee8b793a4dc9fbe8d9d37c6fc27555f67703"
+      }
+    ],
+    "last_verified_commit": "51cf9ce",
+    "notes": "counted from data/raw full snapshots 2026-12-01T0537Z"
+  },
+  {
     "fingerprint": "readme:confirmed:findings",
     "verdict": "confirmed",
     "title": "Detonation timing, Xact max 0.0102 and 0s, Army model 148/27 sq mi, EA archived, AirNow none SW",
