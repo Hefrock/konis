@@ -106,14 +106,26 @@ class _TextLinks(HTMLParser):
     """Visible text plus link targets of an HTML page (ADR 0018)."""
 
     SKIP: ClassVar[set[str]] = {"script", "style", "noscript", "template", "svg"}
+    # Blocks of rotating site-wide content that are not part of the page (ADR 0018 note):
+    # army.mil "TOP STORIES" sidebar of unrelated news.
+    SKIP_CLASSES: ClassVar[set[str]] = {"top-stories"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.depth = 0
+        self.block: tuple[str, int] | None = None  # (tag, nesting) of a skipped class block
         self.text: list[str] = []
         self.links: set[str] = set()
 
     def handle_starttag(self, tag, attrs):
+        if self.block:
+            if tag == self.block[0]:
+                self.block = (tag, self.block[1] + 1)
+            return
+        classes = set((dict(attrs).get("class") or "").split())
+        if classes & self.SKIP_CLASSES:
+            self.block = (tag, 1)
+            return
         if tag in self.SKIP:
             self.depth += 1
         elif tag == "a" or tag == "iframe":
@@ -122,11 +134,16 @@ class _TextLinks(HTMLParser):
                     self.links.add(normalize_page(v.strip().encode()).decode("utf-8", "replace"))
 
     def handle_endtag(self, tag):
+        if self.block:
+            if tag == self.block[0]:
+                n = self.block[1] - 1
+                self.block = (tag, n) if n else None
+            return
         if tag in self.SKIP and self.depth:
             self.depth -= 1
 
     def handle_data(self, data):
-        if not self.depth:
+        if not self.depth and not self.block:
             self.text.append(data)
 
 
