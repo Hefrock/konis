@@ -1,0 +1,23 @@
+{
+  "bytes": 92965,
+  "change_sha256": "5268d0de5e76e54946a497078c62eb3a1207a51ad7c404aa076532650e3a4a62",
+  "content_type": "text/html;charset=utf-8",
+  "fetched_at_utc": "2026-12-02T14:39:09.358866+00:00",
+  "file": "page__20261202T143909Z__efdf4a63adcb.html",
+  "final_url": "https://epa.illinois.gov/iowa-plant-updates.html",
+  "key": "page",
+  "kind": "page",
+  "publisher": "Illinois EPA",
+  "redactions": [
+    {
+      "kind": "mapbox_token",
+      "sha256": "6cdeb9195162b49dd1af6f1cea647f520f4983f236273561f8c1eb60abbb33de"
+    }
+  ],
+  "run_id": "gh-46904670828-1",
+  "sha256": "efdf4a63adcb13e8c3171336afd3d2b85bd613f49d67bd49e8726410618cf166",
+  "source_id": "iepa_updates",
+  "tier": "T1",
+  "upstream_sha256_before_redaction": "43c1004eb5d5e84e16b9ad9bbc0dee364b9dca0b25dfeee0d9e021ff746c9c27",
+  "url": "https://epa.illinois.gov/iowa-plant-updates.html"
+}
