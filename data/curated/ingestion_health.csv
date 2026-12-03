@@ -206,33 +206,33 @@ date_utc,source_id,runs,runs_ok,runs_failed,stored,unchanged,empty,error,blocked
 2026-12-02,mo_governor_post_detonation,49,49,0,0,49,0,0,0,,health/1
 2026-12-02,mo_governor_public_animal_health,49,49,0,0,49,0,0,0,,health/1
 2026-12-02,mo_governor_seoc_activation,49,49,0,0,49,0,0,0,,health/1
-2026-12-03,airnow_hourly,33,33,0,36,128,0,0,0,,health/1
-2026-12-03,army_article_297076,33,31,2,0,31,0,1,1,"ConnectionError: HTTPSConnectionPool(host='www.army.mil', port=443): Max retries exceeded with url: /article/297076 (Caused by NameResolutionError(""HTTPSConnection(host='www.army.mil', port=443): Failed to resolve 'www.army.mil' ([Errno -3] Temporary failure in name resolution)""))",health/1
-2026-12-03,army_article_297078,33,32,1,0,32,0,0,1,HTTP 403,health/1
-2026-12-03,army_article_297079,33,32,1,0,32,0,0,1,HTTP 403,health/1
-2026-12-03,army_article_297080,33,32,1,0,32,0,0,1,HTTP 403,health/1
-2026-12-03,army_asc_updates,33,32,1,0,32,0,0,1,HTTP 403,health/1
-2026-12-03,epa_air_cassette_results,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_air_stations,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_news_initial_air,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_osc_documents,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_osc_site,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_soil_nonstructure,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_soil_sampling,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_viewer_experience,33,33,0,1,32,0,0,0,,health/1
-2026-12-03,epa_viewer_webmap,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_water_sampling,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,epa_xact_metals,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,iem_asos,33,33,0,1,65,0,0,0,,health/1
-2026-12-03,iepa_pdf_77827,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,iepa_pdf_78382,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,iepa_updates,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,iowa_hhs_lead,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,iowa_hsemd_resources,33,33,0,0,33,0,0,0,,health/1
+2026-12-03,airnow_hourly,34,34,0,37,132,0,0,0,,health/1
+2026-12-03,army_article_297076,34,32,2,0,32,0,1,1,"ConnectionError: HTTPSConnectionPool(host='www.army.mil', port=443): Max retries exceeded with url: /article/297076 (Caused by NameResolutionError(""HTTPSConnection(host='www.army.mil', port=443): Failed to resolve 'www.army.mil' ([Errno -3] Temporary failure in name resolution)""))",health/1
+2026-12-03,army_article_297078,34,33,1,0,33,0,0,1,HTTP 403,health/1
+2026-12-03,army_article_297079,34,33,1,0,33,0,0,1,HTTP 403,health/1
+2026-12-03,army_article_297080,34,33,1,0,33,0,0,1,HTTP 403,health/1
+2026-12-03,army_asc_updates,34,33,1,0,33,0,0,1,HTTP 403,health/1
+2026-12-03,epa_air_cassette_results,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_air_stations,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_news_initial_air,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_osc_documents,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_osc_site,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_soil_nonstructure,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_soil_sampling,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_viewer_experience,34,34,0,1,33,0,0,0,,health/1
+2026-12-03,epa_viewer_webmap,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_water_sampling,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,epa_xact_metals,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,iem_asos,34,34,0,1,67,0,0,0,,health/1
+2026-12-03,iepa_pdf_77827,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,iepa_pdf_78382,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,iepa_updates,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,iowa_hhs_lead,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,iowa_hsemd_resources,34,34,0,0,34,0,0,0,,health/1
 2026-12-03,linked_docs,6,6,0,0,66,0,0,0,,health/1
-2026-12-03,metar_awc,33,33,0,21,12,0,0,0,,health/1
-2026-12-03,mo_dnr_detonation,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,mo_governor_new_details,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,mo_governor_post_detonation,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,mo_governor_public_animal_health,33,33,0,0,33,0,0,0,,health/1
-2026-12-03,mo_governor_seoc_activation,33,33,0,0,33,0,0,0,,health/1
+2026-12-03,metar_awc,34,34,0,22,12,0,0,0,,health/1
+2026-12-03,mo_dnr_detonation,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,mo_governor_new_details,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,mo_governor_post_detonation,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,mo_governor_public_animal_health,34,34,0,0,34,0,0,0,,health/1
+2026-12-03,mo_governor_seoc_activation,34,34,0,0,34,0,0,0,,health/1
