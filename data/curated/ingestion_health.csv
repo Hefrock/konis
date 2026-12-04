@@ -236,33 +236,33 @@ date_utc,source_id,runs,runs_ok,runs_failed,stored,unchanged,empty,error,blocked
 2026-12-03,mo_governor_post_detonation,49,49,0,0,49,0,0,0,,health/1
 2026-12-03,mo_governor_public_animal_health,49,49,0,0,49,0,0,0,,health/1
 2026-12-03,mo_governor_seoc_activation,49,49,0,0,49,0,0,0,,health/1
-2026-12-04,airnow_hourly,48,48,0,48,192,0,0,0,,health/1
-2026-12-04,army_article_297076,48,45,3,0,45,0,1,2,HTTP 403,health/1
-2026-12-04,army_article_297078,48,46,2,0,46,0,0,2,HTTP 403,health/1
-2026-12-04,army_article_297079,48,46,2,0,46,0,0,2,HTTP 403,health/1
-2026-12-04,army_article_297080,48,46,2,0,46,0,0,2,HTTP 403,health/1
-2026-12-04,army_asc_updates,48,46,2,1,45,0,0,2,HTTP 403,health/1
-2026-12-04,epa_air_cassette_results,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,epa_air_stations,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,epa_news_initial_air,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,epa_osc_documents,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,epa_osc_site,48,48,0,1,47,0,0,0,,health/1
-2026-12-04,epa_soil_nonstructure,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,epa_soil_sampling,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,epa_viewer_experience,48,48,0,4,44,0,0,0,,health/1
-2026-12-04,epa_viewer_webmap,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,epa_water_sampling,48,46,2,0,46,0,2,0,"ArcGIS error: {'code': 499, 'message': 'Token Required', 'messageCode': 'GWM_0003', 'details': ['Token Required']}",health/1
-2026-12-04,epa_xact_metals,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,iem_asos,48,48,0,1,95,0,0,0,,health/1
-2026-12-04,iepa_pdf_77827,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,iepa_pdf_78382,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,iepa_updates,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,iowa_hhs_lead,48,48,0,2,46,0,0,0,,health/1
-2026-12-04,iowa_hsemd_resources,48,48,0,0,48,0,0,0,,health/1
+2026-12-04,airnow_hourly,49,49,0,49,196,0,0,0,,health/1
+2026-12-04,army_article_297076,49,46,3,0,46,0,1,2,HTTP 403,health/1
+2026-12-04,army_article_297078,49,47,2,0,47,0,0,2,HTTP 403,health/1
+2026-12-04,army_article_297079,49,47,2,0,47,0,0,2,HTTP 403,health/1
+2026-12-04,army_article_297080,49,47,2,0,47,0,0,2,HTTP 403,health/1
+2026-12-04,army_asc_updates,49,47,2,1,46,0,0,2,HTTP 403,health/1
+2026-12-04,epa_air_cassette_results,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,epa_air_stations,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,epa_news_initial_air,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,epa_osc_documents,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,epa_osc_site,49,49,0,1,48,0,0,0,,health/1
+2026-12-04,epa_soil_nonstructure,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,epa_soil_sampling,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,epa_viewer_experience,49,49,0,4,45,0,0,0,,health/1
+2026-12-04,epa_viewer_webmap,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,epa_water_sampling,49,46,3,0,46,0,3,0,"ArcGIS error: {'code': 499, 'message': 'Token Required', 'messageCode': 'GWM_0003', 'details': ['Token Required']}",health/1
+2026-12-04,epa_xact_metals,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,iem_asos,49,49,0,1,97,0,0,0,,health/1
+2026-12-04,iepa_pdf_77827,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,iepa_pdf_78382,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,iepa_updates,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,iowa_hhs_lead,49,49,0,2,47,0,0,0,,health/1
+2026-12-04,iowa_hsemd_resources,49,49,0,0,49,0,0,0,,health/1
 2026-12-04,linked_docs,8,8,0,0,88,0,0,0,,health/1
-2026-12-04,metar_awc,48,48,0,47,1,0,0,0,,health/1
-2026-12-04,mo_dnr_detonation,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,mo_governor_new_details,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,mo_governor_post_detonation,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,mo_governor_public_animal_health,48,48,0,0,48,0,0,0,,health/1
-2026-12-04,mo_governor_seoc_activation,48,48,0,0,48,0,0,0,,health/1
+2026-12-04,metar_awc,49,49,0,48,1,0,0,0,,health/1
+2026-12-04,mo_dnr_detonation,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,mo_governor_new_details,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,mo_governor_post_detonation,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,mo_governor_public_animal_health,49,49,0,0,49,0,0,0,,health/1
+2026-12-04,mo_governor_seoc_activation,49,49,0,0,49,0,0,0,,health/1
