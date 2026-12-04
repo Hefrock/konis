@@ -58,5 +58,11 @@
     "fetched_at_utc": "2026-12-03T00:10:05.414934+00:00",
     "file": "iem_asos/2026-12-03/2026-12-02__20261203T001005Z__bfabc3f1ed11.csv",
     "sha256": "bfabc3f1ed110f7002e2d7e424ca3a4410a3b56d3730b55bd3c7ceae299786b1"
+  },
+  "2026-12-03": {
+    "change_sha256": "bad640139c69cb97a9e0df4e0b9d7ab0ea3e8e970618f73bb9b7abb9370b9367",
+    "fetched_at_utc": "2026-12-04T00:10:05.824471+00:00",
+    "file": "iem_asos/2026-12-04/2026-12-03__20261204T001005Z__bad640139c69.csv",
+    "sha256": "bad640139c69cb97a9e0df4e0b9d7ab0ea3e8e970618f73bb9b7abb9370b9367"
   }
 }
