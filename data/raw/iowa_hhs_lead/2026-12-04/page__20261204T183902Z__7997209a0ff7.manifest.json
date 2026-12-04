@@ -1,0 +1,16 @@
+{
+  "bytes": 198492,
+  "change_sha256": "b181c71bb61b34afd22f72a43a1768b0582655d6056e8ecc797700fc5fb1abd1",
+  "content_type": "text/html; charset=utf-8",
+  "fetched_at_utc": "2026-12-04T18:39:02.604090+00:00",
+  "file": "page__20261204T183902Z__7997209a0ff7.html",
+  "final_url": "https://hhs.iowa.gov/health-prevention/environmental-health/lead-exposure-surveillance",
+  "key": "page",
+  "kind": "page",
+  "publisher": "Iowa HHS",
+  "run_id": "gh-47399627377-1",
+  "sha256": "7997209a0ff77c3bb1eb5f286b04c7ecca8b60ce37da14dc202c25af2120d422",
+  "source_id": "iowa_hhs_lead",
+  "tier": "T1",
+  "url": "https://hhs.iowa.gov/health-prevention/environmental-health/lead-exposure-surveillance"
+}
