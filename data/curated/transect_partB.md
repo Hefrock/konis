@@ -1,11 +1,11 @@
 # ADR 0012 Part B: resuspension episodes (confirmatory, prospective)
 
-Analysis `transect/1`; data cut git `e0a4fce`. Uses only Xact readings after 2026-11-26T13:20:00+00:00 (ADR 0012 acceptance).
+Analysis `transect/1`; data cut git `025cbdd`. Uses only Xact readings after 2026-11-26T13:20:00+00:00 (ADR 0012 acceptance).
 
 Episode: 3 complete dry UTC days at KBRL, then a gust > 6.7 m/s; 12 h from the gust. Baseline: each station's readings in the prior 7 days outside any episode.
 
-- Latest KBRL observation: 2026-12-03 23:53:00+00:00; latest Xact reading: 2026-11-27 13:21:00+00:00.
-- KBRL day status: 2026-11-23 dry, 2026-11-24 dry, 2026-11-25 wet, 2026-11-26 wet, 2026-11-27 dry, 2026-11-28 dry, 2026-11-29 wet, 2026-11-30 dry, 2026-12-01 dry, 2026-12-02 dry, 2026-12-03 dry
+- Latest KBRL observation: 2026-12-04 23:53:00+00:00; latest Xact reading: 2026-11-27 13:21:00+00:00.
+- KBRL day status: 2026-11-23 dry, 2026-11-24 dry, 2026-11-25 wet, 2026-11-26 wet, 2026-11-27 dry, 2026-11-28 dry, 2026-11-29 wet, 2026-11-30 dry, 2026-12-01 dry, 2026-12-02 dry, 2026-12-03 dry, 2026-12-04 wet
 - Episodes not yet complete (awaiting data): none.
 
 **No completed episode yet.** Nothing to report.
