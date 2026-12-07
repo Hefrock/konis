@@ -1,0 +1,16 @@
+{
+  "bytes": 197933,
+  "change_sha256": "8e57e3f1a494e3fe2c83aa7f0f8c4d1ea3c63cfa736eec1c8b8804bc733f8f81",
+  "content_type": "text/html; charset=utf-8",
+  "fetched_at_utc": "2026-12-07T23:09:16.409268+00:00",
+  "file": "page__20261207T230916Z__4bf9537df0ba.html",
+  "final_url": "https://homelandsecurity.iowa.gov/iowa-army-munitions-disposition-resources",
+  "key": "page",
+  "kind": "page",
+  "publisher": "Iowa HSEMD",
+  "run_id": "gh-47941111853-1",
+  "sha256": "4bf9537df0ba751c089d862890cdbef858e6863ac1d841d8c550a6cca8ced149",
+  "source_id": "iowa_hsemd_resources",
+  "tier": "T1",
+  "url": "https://homelandsecurity.iowa.gov/iowa-army-munitions-disposition-resources"
+}
