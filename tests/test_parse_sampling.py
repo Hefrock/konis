@@ -39,7 +39,8 @@ def test_revision_and_removal_rules(tmp_path):
 def test_golden_counts_from_real_capture_of_1_dec():
     """Real raw captures of 1 Dec 2026 05:37 UTC (ADR 0019 table); labels kept verbatim."""
     first = {s: sorted((RAW / s).glob("2026-12-01/full__20261201T05*.json"))
-             for s in sampling.LAYERS}
+             for s in ("epa_air_cassette_results", "epa_water_sampling", "epa_soil_sampling",
+                       "epa_soil_nonstructure")}
     if not all(first.values()):
         pytest.skip("real captures not present")
     tmp = sampling.build(RAW)

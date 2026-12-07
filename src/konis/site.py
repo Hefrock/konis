@@ -124,7 +124,9 @@ def documents(raw: Path) -> list[dict]:
 
 MEDIUM_LABELS = {"air_filter": "Air filters (during the event)", "water": "Water",
                  "soil_nonstructure": "Soil, away from buildings",
-                 "soil_submission": "Soil samples submitted"}
+                 "soil_submission": "Soil samples submitted",
+                 "soil_result": "Soil lab results, lead (mg/kg)",
+                 "water_location": "Water sampling locations"}
 
 
 def lab_results(curated: Path) -> list[dict]:
@@ -144,6 +146,11 @@ def lab_results(curated: Path) -> list[dict]:
                      f'below background: {r["below_background"]}')
             elif medium == "soil_submission":
                 k = "no result on this layer"
+            elif medium == "water_location":
+                k = "location only, no result on this layer"
+            elif medium == "soil_result":
+                k = (f'{r.get("pre_post_detonation") or "?"}-detonation, qualifier '
+                     f'{r.get("qualifier") or "none"}')
             else:
                 k = r["result_text"] or "(blank)"
             counts[k] = counts.get(k, 0) + 1
@@ -289,8 +296,11 @@ def build(out: Path, root: Path = Path(".")) -> Path:
         "<h2>EPA laboratory results</h2><p>As EPA published them on its sampling maps, "
         "counted by EPA's own labels. The maps do not give the detection limits behind "
         "&ldquo;NON DETECT&rdquo; or the background levels behind &ldquo;below "
-        "background&rdquo;. konis has archived these maps since 1 December 2026; earlier "
-        "versions were not captured.</p>"
+        "background&rdquo;. Soil lab results carry EPA's laboratory qualifier codes (such "
+        "as D, U, UJ), which the map does not define; a value with a &ldquo;U&rdquo; code is "
+        "commonly a reporting limit rather than a measured amount, so konis does not "
+        "summarise these numbers. konis has archived these maps since 1 December 2026 "
+        "(soil results since 7 December); earlier versions were not captured.</p>"
         '<div class="tablewrap"><table><tr><th>What was sampled</th>'
         "<th>As published</th><th>Last change archived (UTC)</th></tr>" + "".join(
             f'<tr><td>{_e(x["label"])} ({x["n"]})</td><td>'

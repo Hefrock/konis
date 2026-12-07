@@ -55,3 +55,7 @@ soil 66 submissions, 61 non-structure soil points); added as sources (ADR 0019).
 whether ADR 0003 condition 3 (soil and air lab results published) is met. KBRL 29 Nov wet, 30 Nov dry.
 1 Dec: curated epa_sampling_results table and status-page section (ADR 0020); EPA request redrafted
 for detection limits, background values and pending results.
+7 Dec: EPA water-results layer went private 4 Dec 22:07 UTC (retired, BLOCKERS); new public soil
+results table (117 lead results, mg/kg, pre/post, qualifiers) and water-locations layer added
+(ADR 0021). KBRL dry 30 Nov-3 Dec; the 4 Dec gust came during rain, so no Part B episode.
+Weekly release data-2026-12-07 published (schedule ran ~13.5 h late again).

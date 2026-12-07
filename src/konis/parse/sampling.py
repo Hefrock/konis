@@ -10,7 +10,9 @@ replayed in fetch order with the same revision rules as the Xact table (ADR 0006
 
 Results are kept exactly as EPA published them, as text. "NON DETECT" is not a number and
 says nothing about the detection limit; "below background" is EPA's label, and the
-background value is not on the layer (K6). `attributes_json` keeps every published field.
+background value is not on the layer (K6). Numeric soil results (`epa_soil_results`) keep the
+published value, units and lab qualifier; nothing is compared with any standard here.
+`attributes_json` keeps every published field.
 """
 
 from __future__ import annotations
@@ -22,7 +24,7 @@ from pathlib import Path
 
 import polars as pl
 
-PARSER_VERSION = "sampling/1"
+PARSER_VERSION = "sampling/2"
 
 # source_id -> (medium, location field, result-text field, sample-time field)
 LAYERS = {
@@ -31,12 +33,19 @@ LAYERS = {
     "epa_water_sampling": ("water", "External_Sample_Number", "Results_Text", "Date_Collected"),
     "epa_soil_sampling": ("soil_submission", None, None, "Sample_Start_Date_Time"),
     "epa_soil_nonstructure": ("soil_nonstructure", "Location_ID", None, None),
+    # ADR 0021: measured soil results (one row per sample and analyte) and the replacement
+    # water-location layer (locations only).
+    "epa_soil_results": ("soil_result", "Location_ID", None, None),
+    "epa_water_locations": ("water_location", "Location_ID", None, None),
 }
 
 SCHEMA = {
     "source_id": pl.Utf8, "medium": pl.Utf8, "location_id": pl.Utf8,
     "result_text": pl.Utf8, "result_units": pl.Utf8,
     "result_available": pl.Utf8, "below_background": pl.Utf8,
+    "sample_id": pl.Utf8, "analyte": pl.Utf8, "result_value": pl.Float64,
+    "qualifier": pl.Utf8, "matrix": pl.Utf8, "pre_post_detonation": pl.Utf8,
+    "sample_date_published": pl.Utf8,
     "sample_time_utc": pl.Utf8, "latitude": pl.Float64, "longitude": pl.Float64,
     "feature_id": pl.Utf8, "revision": pl.Int64,
     "first_seen_fetched_at_utc": pl.Utf8, "superseded_at_utc": pl.Utf8,
@@ -96,9 +105,16 @@ def _source_rows(raw_root: Path, source_id: str) -> list[dict]:
                 "source_id": source_id, "medium": medium,
                 "location_id": a.get(loc_f) if loc_f else None,
                 "result_text": a.get(res_f) if res_f else None,
-                "result_units": a.get("Result_Units"),
+                "result_units": a.get("Result_Units", a.get("Units")),
                 "result_available": a.get("Result_Available"),
                 "below_background": a.get("Below_Background"),
+                "sample_id": a.get("Sample_ID"), "analyte": a.get("Analyte"),
+                "result_value": a.get("Result") if isinstance(a.get("Result"), (int, float))
+                else None,
+                "qualifier": a.get("Qualifier"), "matrix": a.get("Matrix"),
+                "pre_post_detonation": a.get("Pre_Post_Detonation"),
+                "sample_date_published": a.get("Date") if isinstance(a.get("Date"), str)
+                else None,
                 "sample_time_utc": _iso(a.get(time_f)) if time_f else None,
                 "latitude": lat, "longitude": lon,
                 "feature_id": gid, "revision": rev,
