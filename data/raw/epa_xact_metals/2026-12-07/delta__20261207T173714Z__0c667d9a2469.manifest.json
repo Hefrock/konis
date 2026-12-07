@@ -1,0 +1,35 @@
+{
+  "after_oid": 650,
+  "bytes": 298,
+  "change_sha256": "0c667d9a2469bded93935f7253adef2f95c3b2bf7a121e8ec06ab271823b3301",
+  "data_last_edit_ms": 1795785731401,
+  "feature_count": 0,
+  "feature_count_total": 415,
+  "fetched_at_utc": "2026-12-07T17:37:14.183215+00:00",
+  "fields": [
+    "objectid",
+    "globalid",
+    "Mon_Date_Time",
+    "Latitude",
+    "Longitude",
+    "Mon_Results",
+    "Mon_Units",
+    "Air_Station_ID"
+  ],
+  "file": "delta__20261207T173714Z__0c667d9a2469.json",
+  "key": "delta",
+  "kind": "arcgis_layer",
+  "mode": "delta",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-47880921485-1",
+  "sha256": "0c667d9a2469bded93935f7253adef2f95c3b2bf7a121e8ec06ab271823b3301",
+  "source_id": "epa_xact_metals",
+  "state": {
+    "count": 415,
+    "data_last_edit_ms": 1795785731401,
+    "day": "2026-12-07",
+    "max_oid": 650
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/IAAAP_Xact_Data_Public_Viewer/FeatureServer/0"
+}
