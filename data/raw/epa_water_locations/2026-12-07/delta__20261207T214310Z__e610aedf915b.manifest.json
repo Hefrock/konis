@@ -1,0 +1,33 @@
+{
+  "after_oid": 77,
+  "bytes": 291,
+  "change_sha256": "577b4b07901681512b9acc46835f2e60af7697bfe1295e0c7b60dd0d8201f065",
+  "data_last_edit_ms": 1796499259893,
+  "feature_count": 0,
+  "feature_count_total": 77,
+  "fetched_at_utc": "2026-12-07T21:43:10.106527+00:00",
+  "fields": [
+    "OBJECTID",
+    "Location_ID",
+    "LocationDescription",
+    "LocationType",
+    "Longitude",
+    "Latitude"
+  ],
+  "file": "delta__20261207T214310Z__e610aedf915b.json",
+  "key": "delta",
+  "kind": "arcgis_layer",
+  "mode": "delta",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-47925876117-1",
+  "sha256": "e610aedf915b9444ce1f1bde5ba9197012c2ab549943f2327a08fe2389b8d16b",
+  "source_id": "epa_water_locations",
+  "state": {
+    "count": 77,
+    "data_last_edit_ms": 1796499259893,
+    "day": "2026-12-07",
+    "max_oid": 77
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Water_Sampling_Locations/FeatureServer/0"
+}

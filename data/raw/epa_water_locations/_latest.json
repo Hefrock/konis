@@ -1,4 +1,16 @@
 {
+  "delta": {
+    "change_sha256": "577b4b07901681512b9acc46835f2e60af7697bfe1295e0c7b60dd0d8201f065",
+    "fetched_at_utc": "2026-12-07T21:43:10.106527+00:00",
+    "file": "epa_water_locations/2026-12-07/delta__20261207T214310Z__e610aedf915b.json",
+    "sha256": "e610aedf915b9444ce1f1bde5ba9197012c2ab549943f2327a08fe2389b8d16b",
+    "state": {
+      "count": 77,
+      "data_last_edit_ms": 1796499259893,
+      "day": "2026-12-07",
+      "max_oid": 77
+    }
+  },
   "full": {
     "change_sha256": "22171d3f327f14c555dbdf0815fc36e8d7a534763c3a5e15c84dc6da910dd677",
     "fetched_at_utc": "2026-12-07T21:37:55.069554+00:00",
