@@ -1,8 +1,8 @@
 {
   "delta": {
-    "change_sha256": "5b3e16d5a823186844415d7c9e3fbb5e0bddbfada22b9c3e8734ff7ccec5c097",
-    "fetched_at_utc": "2026-12-07T19:07:19.074472+00:00",
-    "file": "epa_xact_metals/2026-12-07/delta__20261207T190719Z__5b3e16d5a823.json",
+    "change_sha256": "51ae39b9eb88ec381f0ffb76ac5810d581fde0723c3f60fd2fd00b6e9e49c981",
+    "fetched_at_utc": "2026-12-07T21:37:14.969402+00:00",
+    "file": "epa_xact_metals/2026-12-07/delta__20261207T213714Z__5b3e16d5a823.json",
     "sha256": "5b3e16d5a823186844415d7c9e3fbb5e0bddbfada22b9c3e8734ff7ccec5c097",
     "state": {
       "count": 415,

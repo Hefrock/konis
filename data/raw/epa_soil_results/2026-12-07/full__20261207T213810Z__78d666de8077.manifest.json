@@ -1,0 +1,37 @@
+{
+  "bytes": 31788,
+  "change_sha256": "78d666de80778de33a915a28c0b709dff6e159552a97957f3ebdc261c43468b9",
+  "data_last_edit_ms": 1796177172958,
+  "feature_count_total": 117,
+  "fetched_at_utc": "2026-12-07T21:38:10.092401+00:00",
+  "fields": [
+    "OBJECTID",
+    "Location_ID",
+    "Sample_ID",
+    "Analyte",
+    "Result",
+    "Qualifier",
+    "Units",
+    "Matrix",
+    "Pre_Post_Detonation",
+    "Latitude",
+    "Longitude",
+    "Date"
+  ],
+  "file": "full__20261207T213810Z__78d666de8077.json",
+  "key": "full",
+  "kind": "arcgis_layer",
+  "mode": "full",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-47924924981-1",
+  "sha256": "78d666de80778de33a915a28c0b709dff6e159552a97957f3ebdc261c43468b9",
+  "source_id": "epa_soil_results",
+  "state": {
+    "count": 117,
+    "data_last_edit_ms": 1796177172958,
+    "day": "2026-12-07",
+    "max_oid": 126
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Non_Structures_Soils_Table2/FeatureServer/0"
+}

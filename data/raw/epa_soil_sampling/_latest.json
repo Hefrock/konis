@@ -1,8 +1,8 @@
 {
   "delta": {
-    "change_sha256": "655808e7a510e02fdb684f99d2726a37db1f5c7e1663082627bf4ad1fc6a7a97",
-    "fetched_at_utc": "2026-12-01T06:08:11.998725+00:00",
-    "file": "epa_soil_sampling/2026-12-01/delta__20261201T060811Z__655808e7a510.json",
+    "change_sha256": "79658d416d65a5337bda55d4734119b37019d3e50a04242179ab74f86d6f221c",
+    "fetched_at_utc": "2026-12-07T21:38:25.053142+00:00",
+    "file": "epa_soil_sampling/2026-12-07/delta__20261207T213825Z__655808e7a510.json",
     "sha256": "655808e7a510e02fdb684f99d2726a37db1f5c7e1663082627bf4ad1fc6a7a97",
     "state": {
       "count": 66,

@@ -1,0 +1,33 @@
+{
+  "after_oid": 61,
+  "bytes": 297,
+  "change_sha256": "6a517193efefec1f3eebccded2c5c60c44368ee6ca4b48f9af0e3eeae19194d1",
+  "data_last_edit_ms": 1796061776028,
+  "feature_count": 0,
+  "feature_count_total": 61,
+  "fetched_at_utc": "2026-12-07T21:38:40.179052+00:00",
+  "fields": [
+    "OBJECTID",
+    "Location_ID",
+    "Latitude",
+    "Longitude",
+    "Result_Available",
+    "Below_Background"
+  ],
+  "file": "delta__20261207T213840Z__2ceafcbae12a.json",
+  "key": "delta",
+  "kind": "arcgis_layer",
+  "mode": "delta",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-47924924981-1",
+  "sha256": "2ceafcbae12a12d10943f7b5dd9731ac23a2dcb9f34de4cc8742a41753614e94",
+  "source_id": "epa_soil_nonstructure",
+  "state": {
+    "count": 61,
+    "data_last_edit_ms": 1796061776028,
+    "day": "2026-12-07",
+    "max_oid": 61
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Non_Structures_Soils_Locations/FeatureServer/0"
+}

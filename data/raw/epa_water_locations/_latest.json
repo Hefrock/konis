@@ -1,0 +1,14 @@
+{
+  "full": {
+    "change_sha256": "22171d3f327f14c555dbdf0815fc36e8d7a534763c3a5e15c84dc6da910dd677",
+    "fetched_at_utc": "2026-12-07T21:37:55.069554+00:00",
+    "file": "epa_water_locations/2026-12-07/full__20261207T213755Z__22171d3f327f.json",
+    "sha256": "22171d3f327f14c555dbdf0815fc36e8d7a534763c3a5e15c84dc6da910dd677",
+    "state": {
+      "count": 77,
+      "data_last_edit_ms": 1796499259893,
+      "day": "2026-12-07",
+      "max_oid": 77
+    }
+  }
+}

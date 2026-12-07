@@ -1,0 +1,32 @@
+{
+  "after_oid": 39,
+  "bytes": 294,
+  "change_sha256": "427df889759be3f6c1ecbafed64fe9db9b51f62b796291f77beda6b2e2025b56",
+  "data_last_edit_ms": 1796005029014,
+  "feature_count": 0,
+  "feature_count_total": 39,
+  "fetched_at_utc": "2026-12-07T21:37:40.077393+00:00",
+  "fields": [
+    "OBJECTID",
+    "Sample_Location",
+    "During_Event_Sample_Result",
+    "Lat",
+    "Long"
+  ],
+  "file": "delta__20261207T213740Z__d8d9d9796616.json",
+  "key": "delta",
+  "kind": "arcgis_layer",
+  "mode": "delta",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-47924924981-1",
+  "sha256": "d8d9d97966167bb942436b49af56e6162ee8a43d2c6e0bd79b6203d0a6f44dfc",
+  "source_id": "epa_air_cassette_results",
+  "state": {
+    "count": 39,
+    "data_last_edit_ms": 1796005029014,
+    "day": "2026-12-07",
+    "max_oid": 39
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Cassette_Sample_Results/FeatureServer/0"
+}

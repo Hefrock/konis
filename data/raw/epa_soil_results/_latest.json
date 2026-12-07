@@ -1,0 +1,14 @@
+{
+  "full": {
+    "change_sha256": "78d666de80778de33a915a28c0b709dff6e159552a97957f3ebdc261c43468b9",
+    "fetched_at_utc": "2026-12-07T21:38:10.092401+00:00",
+    "file": "epa_soil_results/2026-12-07/full__20261207T213810Z__78d666de8077.json",
+    "sha256": "78d666de80778de33a915a28c0b709dff6e159552a97957f3ebdc261c43468b9",
+    "state": {
+      "count": 117,
+      "data_last_edit_ms": 1796177172958,
+      "day": "2026-12-07",
+      "max_oid": 126
+    }
+  }
+}

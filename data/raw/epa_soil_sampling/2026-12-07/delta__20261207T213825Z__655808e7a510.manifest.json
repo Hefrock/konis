@@ -1,0 +1,30 @@
+{
+  "after_oid": 66,
+  "bytes": 295,
+  "change_sha256": "79658d416d65a5337bda55d4734119b37019d3e50a04242179ab74f86d6f221c",
+  "data_last_edit_ms": 1795636914245,
+  "feature_count": 0,
+  "feature_count_total": 66,
+  "fetched_at_utc": "2026-12-07T21:38:25.053142+00:00",
+  "fields": [
+    "OBJECTID_1",
+    "Sample_Start_Date_Time",
+    "GlobalID"
+  ],
+  "file": "delta__20261207T213825Z__655808e7a510.json",
+  "key": "delta",
+  "kind": "arcgis_layer",
+  "mode": "delta",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-47924924981-1",
+  "sha256": "655808e7a510e02fdb684f99d2726a37db1f5c7e1663082627bf4ad1fc6a7a97",
+  "source_id": "epa_soil_sampling",
+  "state": {
+    "count": 66,
+    "data_last_edit_ms": 1795636914245,
+    "day": "2026-12-07",
+    "max_oid": 66
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/IAAAP_Soil_Sampling_Location/FeatureServer/0"
+}
