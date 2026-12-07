@@ -349,6 +349,7 @@ date_utc,source_id,runs,runs_ok,runs_failed,stored,unchanged,empty,error,blocked
 2026-12-07,iepa_updates,1,1,0,0,1,0,0,0,,health/1
 2026-12-07,iowa_hhs_lead,1,1,0,0,1,0,0,0,,health/1
 2026-12-07,iowa_hsemd_resources,1,1,0,0,1,0,0,0,,health/1
+2026-12-07,linked_docs,1,1,0,0,22,0,0,0,,health/1
 2026-12-07,metar_awc,1,1,0,1,0,0,0,0,,health/1
 2026-12-07,mo_dnr_detonation,1,1,0,0,1,0,0,0,,health/1
 2026-12-07,mo_governor_new_details,1,1,0,0,1,0,0,0,,health/1
