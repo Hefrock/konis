@@ -188,7 +188,11 @@ def fetch_file(http: Http, src: Source, now: datetime):
 def _arcgis_json(http: Http, url: str, params: dict) -> dict:
     d = http.get(url, params={**params, "f": "json"}).json()
     if isinstance(d, dict) and "error" in d:
-        raise CaptureError("error", f"ArcGIS error: {d['error']}", 200)
+        code = (d["error"] or {}).get("code") if isinstance(d["error"], dict) else None
+        # 498/499: the layer now needs a token, i.e. it is no longer public (K7: blocked,
+        # never worked around).
+        status = "blocked" if code in (498, 499) else "error"
+        raise CaptureError(status, f"ArcGIS error: {d['error']}", 200)
     return d
 
 
@@ -245,8 +249,13 @@ def fetch_arcgis_layer(http: Http, src: Source, now: datetime, store: RawStore |
         return [("full", canonical_json(doc), {**base, "mode": "full"})]
     doc = {"layer_url": src.url, "mode": "delta", "after_oid": prev_max, "count": count,
            "editingInfo": meta.get("editingInfo"), "features": new}
+    # EPA's service alternates between two values of editingInfo.lastEditDate while the data
+    # is unchanged; judge a delta's change without that field (the stored bytes keep it).
+    probe = {**doc, "editingInfo": {k: v for k, v in (meta.get("editingInfo") or {}).items()
+                                    if k != "lastEditDate"}}
     return [("delta", canonical_json(doc),
-             {**base, "mode": "delta", "after_oid": prev_max, "feature_count": len(new)})]
+             {**base, "mode": "delta", "after_oid": prev_max, "feature_count": len(new),
+              "_change_bytes": canonical_json(probe)})]
 
 
 def fetch_arcgis_item(http: Http, src: Source, now: datetime):

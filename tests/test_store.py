@@ -153,8 +153,9 @@ def _feats(*oids, v=0):
 def _save_all(st, items, t):
     for key, body, extra in items:
         state = extra.pop("_state", None)
+        cb = extra.pop("_change_bytes", None)
         st.save(source_id="x", key=key, ext="json", content=body, fetched_at=t,
-                manifest=extra, state=state)
+                manifest=extra, state=state, change_bytes=cb)
 
 
 def test_arcgis_full_then_delta_then_full_on_edit_and_new_day(tmp_path):
@@ -215,7 +216,7 @@ def test_page_fingerprint_sees_text_and_link_changes():
 def test_retired_source_is_not_fetched():
     from konis.capture.sources import SOURCES
     retired = [s.source_id for s in SOURCES if s.retired]
-    assert retired == ["army_article_297039"]
+    assert retired == ["epa_water_sampling", "army_article_297039"]
 
 
 # Pinned to the last two captures before the sidebar fix (1 Dec 2026 17:09 UTC); later copies
@@ -242,3 +243,37 @@ def test_skipped_class_block_handles_nesting():
     assert page_fingerprint(a) == page_fingerprint(b)
     fp = page_fingerprint(a)
     assert b"Advisory text" in fp and b"Footer" in fp and b"Story" not in fp
+
+
+def test_arcgis_token_required_is_blocked_not_error():
+    src = Source("x", "arcgis_layer", "L")
+    http = FakeHttp({"L": FakeResp(js={"error": {"code": 499, "message": "Token Required"}})})
+    with pytest.raises(CaptureError) as e:
+        fetch_arcgis_layer(http, src, T)
+    assert e.value.status == "blocked"
+
+
+def test_arcgis_empty_delta_ignores_lastEditDate_flip(tmp_path):
+    """EPA's service alternates editingInfo.lastEditDate between two values (Dec 2026)."""
+    st, src = RawStore(tmp_path), Source("x", "arcgis_layer", "L")
+
+    def http(last):
+        h = _layer_http(_feats(1, 2), 1)
+        meta = {"fields": [{"name": "objectid", "type": "esriFieldTypeOID"}],
+                "maxRecordCount": 1000,
+                "editingInfo": {"dataLastEditDate": 1, "lastEditDate": last}}
+        h.responses[("L", None, None)] = FakeResp(js=meta)
+        return h
+
+    stored = []
+    for i, last in enumerate([10, 10, 11, 10, 11]):
+        t = T.replace(minute=i)
+        for key, body, extra in fetch_arcgis_layer(http(last), src, t, store=st):
+            state = extra.pop("_state", None)
+            cb = extra.pop("_change_bytes", None)
+            ok, _, _ = st.save(source_id="x", key=key, ext="json", content=body, fetched_at=t,
+                               manifest=extra, state=state, change_bytes=cb)
+            stored.append((key, ok))
+    # one full, one empty delta, then nothing new despite the flipping timestamp
+    assert stored[0] == ("full", True)
+    assert [ok for key, ok in stored[1:] if key == "delta"].count(True) == 1

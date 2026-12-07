@@ -11,3 +11,4 @@
 | 26 Nov | Owner review of ADR 0012 (Xact by distance; Part B is prospective) | transect analysis | done 26 Nov 13:20Z: accepted |
 | 27 Nov | Owner: choose code and data licenses (pyproject says MIT; no LICENSE file; data unlicensed) | public reuse of the archive | resolved 27 Nov: MIT (LICENSE) + CC BY 4.0 for konis-created data/docs (LICENSE-DATA.md) |
 | 27 Nov | Owner: enable GitHub Pages (Settings -> Pages -> Source: GitHub Actions) | public status page | open |
+| 7 Dec | EPA water-results layer `IAAAP_Water_Sampling_Locations` answers "Token Required" (not public) on every fetch since 4 Dec 22:07 UTC; last archived copy 4 Dec 21:37 UTC. Not worked around (K7); source retired (ADR 0021). A public `Water_Sampling_Locations` layer has locations only. Owner may ask EPA where water results are now published (EPA request, question 6) | water results after 4 Dec | open |

@@ -1,6 +1,6 @@
 # Draft request: EPA Region 7, IAAAP monitoring and sampling results
 
-Status: draft for the owner to send (updated 1 Dec 2026). No automated process sends it.
+Status: draft for the owner to send (updated 7 Dec 2026). No automated process sends it.
 
 Suggested channel: the contact listed on EPA's response site
 (https://response.epa.gov/site/site_profile.aspx?site_id=17211), or EPA Region 7 public
@@ -56,15 +56,19 @@ could you clarify the following?
      soil locations?
    - results from the dust-wipe or structure sampling described in the project's QAPP?
 6. Will the results be added to the public viewer or offered as a download? Currently they
-   appear on map layers that are not yet in the viewer's web map.
+   appear on map layers that are not yet in the viewer's web map. The water-results layer
+   (`IAAAP_Water_Sampling_Locations`) stopped being public on 4 December; where are water
+   results published now?
+7. For the soil results table (`Non_Structures_Soils_Table2`), what do the qualifiers D, U and
+   UJ mean, and is a "U" result the reporting limit?
 
 **Real-time air monitoring (Xact)**
-7. Is Xact monitoring still running? The public layer has shown no new readings since
+8. Is Xact monitoring still running? The public layer has shown no new readings since
    27 November at about 13:21 UTC (7:21 a.m. CST). If monitoring has ended, on what date did
    it end?
-8. What is the detection limit for lead in the Xact readings? Does a value of 0 mean "below the
+9. What is the detection limit for lead in the Xact readings? Does a value of 0 mean "below the
    detection limit"?
-9. What averaging interval does each Xact reading represent? Does `Mon_Date_Time` (UTC) mark
+10. What averaging interval does each Xact reading represent? Does `Mon_Date_Time` (UTC) mark
    the start or the end of that interval?
 
 The viewer displays Xact concentrations to one decimal place, so readings such as 0.01 µg/m³
