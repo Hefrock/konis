@@ -1782,10 +1782,10 @@
     "sha256": "aed10df31156d1baa8fc38ccd5f6d443190a68dea2344ebfc05456612d963711"
   },
   "2026120803": {
-    "change_sha256": "faeee43d63ac5014e6ca539f0a1a8e774a6551676f18daab7c237f4e3a62cf04",
-    "fetched_at_utc": "2026-12-08T04:09:52.354090+00:00",
-    "file": "airnow_hourly/2026-12-08/2026120803__20261208T040952Z__faeee43d63ac.dat",
-    "sha256": "faeee43d63ac5014e6ca539f0a1a8e774a6551676f18daab7c237f4e3a62cf04"
+    "change_sha256": "c400749dfbd1fb124c12f27fcf008a673dcd606a6840d1227aecdec0ed2ed169",
+    "fetched_at_utc": "2026-12-08T04:39:52.347677+00:00",
+    "file": "airnow_hourly/2026-12-08/2026120803__20261208T043952Z__c400749dfbd1.dat",
+    "sha256": "c400749dfbd1fb124c12f27fcf008a673dcd606a6840d1227aecdec0ed2ed169"
   },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
