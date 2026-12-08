@@ -1878,10 +1878,10 @@
     "sha256": "ee66c3d45fedb54425297e3cb09d31a24577d64bac0e5f57ed51b4ee8983d149"
   },
   "2026120819": {
-    "change_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "fetched_at_utc": "2026-12-08T20:09:55.125134+00:00",
-    "file": "airnow_hourly/2026-12-08/2026120819__20261208T200955Z__e3b0c44298fc.dat",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "change_sha256": "e0c31da473d0f6bbeb6b8ee39051ffa5c0aeaa5f83ecb554afbb43968e806dc4",
+    "fetched_at_utc": "2026-12-08T20:39:54.545811+00:00",
+    "file": "airnow_hourly/2026-12-08/2026120819__20261208T203954Z__e0c31da473d0.dat",
+    "sha256": "e0c31da473d0f6bbeb6b8ee39051ffa5c0aeaa5f83ecb554afbb43968e806dc4"
   },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
