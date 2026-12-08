@@ -1801,8 +1801,8 @@
   },
   "2026120806": {
     "change_sha256": "012a2bbe348e824a8ed1568536f81628f38b022ebbccc35fef6e4771733dcbc5",
-    "fetched_at_utc": "2026-12-08T07:35:46.623813+00:00",
-    "file": "airnow_hourly/2026-12-08/2026120806__20261208T073546Z__012a2bbe348e.dat",
+    "fetched_at_utc": "2026-12-08T07:40:55.559947+00:00",
+    "file": "airnow_hourly/2026-12-08/2026120806__20261208T074055Z__012a2bbe348e.dat",
     "sha256": "012a2bbe348e824a8ed1568536f81628f38b022ebbccc35fef6e4771733dcbc5"
   },
   "sites": {
