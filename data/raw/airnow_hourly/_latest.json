@@ -2009,6 +2009,12 @@
     "file": "airnow_hourly/2026-12-09/2026120916__20261209T173959Z__4e2f2c560f05.dat",
     "sha256": "4e2f2c560f05e9cf21fa3dffb07dc3f0b5a841809003480ce3e99924e59e61f2"
   },
+  "2026120917": {
+    "change_sha256": "9d3bea1dc32980502d9763896f07a7dfbdc221bd5f300e30d5c72ce6b0f42f8d",
+    "fetched_at_utc": "2026-12-09T18:09:54.773343+00:00",
+    "file": "airnow_hourly/2026-12-09/2026120917__20261209T180954Z__9d3bea1dc329.dat",
+    "sha256": "9d3bea1dc32980502d9763896f07a7dfbdc221bd5f300e30d5c72ce6b0f42f8d"
+  },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
     "fetched_at_utc": "2026-11-25T22:52:17.350705+00:00",
