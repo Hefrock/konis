@@ -1991,6 +1991,12 @@
     "file": "airnow_hourly/2026-12-09/2026120913__20261209T143954Z__cbe2acef3605.dat",
     "sha256": "cbe2acef3605a9e35234d41fad872f72f9a83d3d6b81e481c3add8a25c0db0ee"
   },
+  "2026120914": {
+    "change_sha256": "d3bd97e7a8116e3daf5ff9ddf2098198f931d2793a25ba1ee2389172fcb75b7a",
+    "fetched_at_utc": "2026-12-09T15:09:53.243340+00:00",
+    "file": "airnow_hourly/2026-12-09/2026120914__20261209T150953Z__d3bd97e7a811.dat",
+    "sha256": "d3bd97e7a8116e3daf5ff9ddf2098198f931d2793a25ba1ee2389172fcb75b7a"
+  },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
     "fetched_at_utc": "2026-11-25T22:52:17.350705+00:00",
