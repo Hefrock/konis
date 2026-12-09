@@ -1979,6 +1979,12 @@
     "file": "airnow_hourly/2026-12-09/2026120911__20261209T123953Z__9f12479a7ce4.dat",
     "sha256": "9f12479a7ce44fe7884b6ce6db88dda5dd0db9eefbc97a0c0d021694d8be0eb7"
   },
+  "2026120912": {
+    "change_sha256": "b6a1b9be5439aa9800d40eaf12974fce019d8c9a6f02ed5292a53fb921a5a2d4",
+    "fetched_at_utc": "2026-12-09T13:10:15.337986+00:00",
+    "file": "airnow_hourly/2026-12-09/2026120912__20261209T131015Z__b6a1b9be5439.dat",
+    "sha256": "b6a1b9be5439aa9800d40eaf12974fce019d8c9a6f02ed5292a53fb921a5a2d4"
+  },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
     "fetched_at_utc": "2026-11-25T22:52:17.350705+00:00",
