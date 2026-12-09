@@ -1,0 +1,17 @@
+{
+  "bytes": 13448,
+  "change_sha256": "007fe751aaa920bfb13d84044b425189d8f0d41a753e68eb53a65f4850c2e163",
+  "fetched_at_utc": "2026-12-09T20:08:58.801976+00:00",
+  "file": "item__20261209T200858Z__007fe751aaa9.json",
+  "key": "item",
+  "kind": "arcgis_item",
+  "modified_ms": 1796846798000,
+  "owner": "Region7.Start_EPAEXT",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-48393875501-1",
+  "sha256": "007fe751aaa920bfb13d84044b425189d8f0d41a753e68eb53a65f4850c2e163",
+  "source_id": "epa_viewer_webmap",
+  "tier": "T1",
+  "title": "Iowa Army Ammunition Plant Response Public Viewer Web Map",
+  "url": "https://www.arcgis.com/sharing/rest/content/items/55521a18cb4849089d04c8575b5f8ccb"
+}

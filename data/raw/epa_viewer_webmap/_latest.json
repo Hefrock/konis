@@ -1,8 +1,8 @@
 {
   "item": {
-    "change_sha256": "dff84a68b83729f27540cac140a6c68367d27062030d5442478adb2a32a8b0b6",
-    "fetched_at_utc": "2026-11-25T22:51:38.871902+00:00",
-    "file": "epa_viewer_webmap/2026-11-25/item__20261125T225138Z__dff84a68b837.json",
-    "sha256": "dff84a68b83729f27540cac140a6c68367d27062030d5442478adb2a32a8b0b6"
+    "change_sha256": "007fe751aaa920bfb13d84044b425189d8f0d41a753e68eb53a65f4850c2e163",
+    "fetched_at_utc": "2026-12-09T20:08:58.801976+00:00",
+    "file": "epa_viewer_webmap/2026-12-09/item__20261209T200858Z__007fe751aaa9.json",
+    "sha256": "007fe751aaa920bfb13d84044b425189d8f0d41a753e68eb53a65f4850c2e163"
   }
 }
