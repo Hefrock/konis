@@ -12,14 +12,14 @@
     }
   },
   "full": {
-    "change_sha256": "7643a150349a24d6f2413fe96de6bd5f431da2207e87da4c6c33a1a94f9801d6",
-    "fetched_at_utc": "2026-11-28T00:02:22.956271+00:00",
-    "file": "epa_xact_metals/2026-11-28/full__20261128T000222Z__7643a150349a.json",
-    "sha256": "7643a150349a24d6f2413fe96de6bd5f431da2207e87da4c6c33a1a94f9801d6",
+    "change_sha256": "ee09cfa7d2585857176d2a85c2c3588bce8ea702eec793154d235437caa885d3",
+    "fetched_at_utc": "2026-12-10T00:07:16.116699+00:00",
+    "file": "epa_xact_metals/2026-12-10/full__20261210T000716Z__ee09cfa7d258.json",
+    "sha256": "ee09cfa7d2585857176d2a85c2c3588bce8ea702eec793154d235437caa885d3",
     "state": {
       "count": 415,
       "data_last_edit_ms": 1795785731401,
-      "day": "2026-12-09",
+      "day": "2026-12-10",
       "max_oid": 650
     }
   },
