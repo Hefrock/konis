@@ -1,0 +1,20 @@
+{
+  "bytes": 4743,
+  "change_sha256": "fbe5a6c4371ac4e06161c860e525bffcad947376d87e5e204e25c517aab4d7c4",
+  "clip": "rows whose AQSID is in sites file in BBOX",
+  "fetched_at_utc": "2026-12-10T02:39:53.399016+00:00",
+  "file": "2026121001__20261210T023953Z__fbe5a6c4371a.dat",
+  "key": "2026121001",
+  "kind": "airnow_hourly",
+  "publisher": "EPA AirNow (preliminary, unvalidated)",
+  "rows": 66,
+  "run_id": "gh-48457915550-1",
+  "sha256": "fbe5a6c4371ac4e06161c860e525bffcad947376d87e5e204e25c517aab4d7c4",
+  "source_id": "airnow_hourly",
+  "tier": "T1",
+  "upstream_bytes": 627206,
+  "upstream_sha256": "0c54f7a2c917bce8f23af0f78d04622985cea495a79936621aa50f0ac316e898",
+  "upstream_url": "https://files.airnowtech.org/airnow/2026/20261210/HourlyData_2026121001.dat",
+  "url": "https://files.airnowtech.org/airnow",
+  "valid_hour_utc": "2026-12-10T01:00:00+00:00"
+}
