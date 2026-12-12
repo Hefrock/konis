@@ -41,10 +41,16 @@ class Http:
         self.s.headers["User-Agent"] = config.USER_AGENT
         self.min_gap = min_gap
         self._last: dict[str, float] = {}
+        # Hosts that could not be reached at all in this run: later requests to them fail
+        # fast instead of waiting out every timeout (11 Dec 2026: response.epa.gov connect
+        # timeouts pushed whole runs past the job limit, losing every source's capture).
+        self.down: dict[str, str] = {}
 
     def get(self, url: str, params: dict | None = None, allow_404: bool = False,
             headers: dict | None = None):
         host = urlparse(url).netloc
+        if host in self.down:
+            raise CaptureError("error", f"host unreachable earlier in this run: {self.down[host]}")
         for attempt in range(3):
             wait = self.min_gap - (time.monotonic() - self._last.get(host, -1e9))
             if wait > 0:
@@ -52,9 +58,11 @@ class Http:
             self._last[host] = time.monotonic()
             try:
                 r = self.s.get(url, params=params, headers=headers,
-                               timeout=config.HTTP_TIMEOUT)
+                               timeout=(config.HTTP_CONNECT_TIMEOUT, config.HTTP_TIMEOUT))
             except requests.RequestException as e:
                 if attempt == 2:
+                    if isinstance(e, (requests.ConnectionError, requests.ConnectTimeout)):
+                        self.down[host] = type(e).__name__
                     raise CaptureError("error", f"{type(e).__name__}: {e}") from e
                 time.sleep(10 * (attempt + 1))
                 continue
