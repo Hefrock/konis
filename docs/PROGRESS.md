@@ -59,3 +59,7 @@ for detection limits, background values and pending results.
 results table (117 lead results, mg/kg, pre/post, qualifiers) and water-locations layer added
 (ADR 0021). KBRL dry 30 Nov-3 Dec; the 4 Dec gust came during rain, so no Part B episode.
 Weekly release data-2026-12-07 published (schedule ran ~13.5 h late again).
+12 Dec: capture gap 11 Dec 04:47 to 12 Dec 03:07 UTC: response.epa.gov connect timeouts pushed
+runs past the 25-min job limit (ADR 0022: fail-fast hosts, single crash issue). EPA soil-
+submissions layer went private during the gap (retired). EPA web map description (9 Dec) now
+names the water, air-cassette, Xact and soil layers.
