@@ -216,7 +216,7 @@ def test_page_fingerprint_sees_text_and_link_changes():
 def test_retired_source_is_not_fetched():
     from konis.capture.sources import SOURCES
     retired = [s.source_id for s in SOURCES if s.retired]
-    assert retired == ["epa_water_sampling", "army_article_297039"]
+    assert retired == ["epa_water_sampling", "epa_soil_sampling", "army_article_297039"]
 
 
 # Pinned to the last two captures before the sidebar fix (1 Dec 2026 17:09 UTC); later copies
@@ -277,3 +277,24 @@ def test_arcgis_empty_delta_ignores_lastEditDate_flip(tmp_path):
     # one full, one empty delta, then nothing new despite the flipping timestamp
     assert stored[0] == ("full", True)
     assert [ok for key, ok in stored[1:] if key == "delta"].count(True) == 1
+
+
+def test_unreachable_host_fails_fast_for_rest_of_run(monkeypatch):
+    import requests
+
+    from konis.capture import engine
+    calls = []
+
+    def boom(url, **kw):
+        calls.append(url)
+        raise requests.ConnectTimeout("connect timed out")
+
+    monkeypatch.setattr(engine.time, "sleep", lambda s: None)
+    h = engine.Http(min_gap=0)
+    monkeypatch.setattr(h.s, "get", boom)
+    with pytest.raises(CaptureError):
+        h.get("https://down.example/a")
+    assert len(calls) == 3
+    with pytest.raises(CaptureError) as e:
+        h.get("https://down.example/b")
+    assert "unreachable earlier" in e.value.detail and len(calls) == 3

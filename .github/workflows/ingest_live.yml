@@ -112,11 +112,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          # One open "capture run crashed" issue at a time: later crashes add a comment, and
+          # the next run that produces a summary closes it (11 Dec 2026: one issue per run
+          # opened 46 issues during a single outage).
+          crash=$(gh issue list --label capture-failure --state open \
+                    --search 'in:title "capture run crashed"' --json number -q '.[0].number' || true)
           if [ -f "$RUNNER_TEMP/summary.json" ]; then
             uv run --frozen python -m konis.alerts_cli "$RUNNER_TEMP/summary.json"
+            if [ -n "$crash" ]; then
+              gh issue close "$crash" --comment "Capture runs complete again: $url" || true
+            fi
+          elif [ -n "$crash" ]; then
+            gh issue comment "$crash" --body "Another run did not produce a summary: $url" || true
           else
-            gh issue create --title "capture run crashed: ${GITHUB_RUN_ID}" \
-              --label capture-failure \
-              --body "The capture step did not produce a summary. ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-              || true
+            gh issue create --title "capture run crashed" --label capture-failure \
+              --body "The capture step did not produce a summary (often a timeout): $url" || true
           fi

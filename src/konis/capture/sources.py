@@ -66,7 +66,9 @@ SOURCES: tuple[Source, ...] = (
     Source("epa_soil_sampling", "arcgis_layer",
            f"{EPA_ARCGIS}/IAAAP_Soil_Sampling_Location/FeatureServer/0",
            publisher="EPA Region 7", ext="json",
-           note="Soil sample submission locations and start times"),
+           note="Soil sample submission locations and start times",
+           retired=("ArcGIS 'Token Required' (no longer public) on every fetch since "
+                    "12 Dec 2026 03:08 UTC; last copy 11 Dec 04:38 UTC (ADR 0022)")),
     Source("epa_soil_nonstructure", "arcgis_layer",
            f"{EPA_ARCGIS}/Non_Structures_Soils_Locations/FeatureServer/0",
            publisher="EPA Region 7", ext="json",

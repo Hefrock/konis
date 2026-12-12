@@ -72,7 +72,8 @@ uv run konis verify [--assets-json F]  # re-hash raw files vs manifests (+ docs-
   backup task is disabled. When the stopping rule (ADR 0003) is met, pause that job and revoke
   the token.
 - **Alerts.** `capture-failure` issues open after two consecutive failed runs and close after
-  two consecutive successes. `resuspension-episode` issues open when an ADR 0012 Part B episode
+  two consecutive successes. A run that produces no summary (timeout, crash) keeps one open
+  `capture run crashed` issue, commented on repeat and closed by the next good run. `resuspension-episode` issues open when an ADR 0012 Part B episode
   completes. `capture stale` comes from the watchdog.
 - **Large files.** `data/_external_staging/` (gitignored) -> release `docs-archive`, uploaded
   before the commit; the manifest records the asset name.
@@ -87,7 +88,7 @@ CSV format · 0007 AirNow curated, network limits · 0008 linked-document harves
 0009 Xact x wind (run: undefined, no comparison group) · 0010 curated weather ·
 0011 seismic detonation time · 0012 transect by distance (Part A done; Part B live) ·
 0013 Missouri and Army ASC sources, T0 confirmed · 0014 two-in-a-row alerts, Army model seed ·
-0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources · 0019 EPA sampling-result layers · 0020 curated sampling results · 0021 EPA layer changes 7 Dec (soil results, water blocked).
+0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources · 0019 EPA sampling-result layers · 0020 curated sampling results · 0021 EPA layer changes 7 Dec (soil results, water blocked) · 0022 11-12 Dec outage, fail-fast hosts.
 
 ## Conventions
 

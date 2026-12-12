@@ -32,7 +32,8 @@ CDC_BLRV_UG_DL = 3.5  # no safe blood lead level has been identified
 
 # Polite access (ilara I7): minimum seconds between requests to one host
 MIN_SECONDS_PER_HOST = 5.0
-HTTP_TIMEOUT = 60
+HTTP_TIMEOUT = 60          # read timeout, seconds
+HTTP_CONNECT_TIMEOUT = 10  # connect timeout, seconds
 
 DATA_DIR = Path("data")
 RAW_DIR = DATA_DIR / "raw"
