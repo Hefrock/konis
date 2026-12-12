@@ -481,34 +481,34 @@ date_utc,source_id,runs,runs_ok,runs_failed,stored,unchanged,empty,error,blocked
 2026-12-11,mo_governor_post_detonation,11,10,1,0,10,0,1,0,HTTP 503,health/1
 2026-12-11,mo_governor_public_animal_health,11,10,1,0,10,0,1,0,HTTP 503,health/1
 2026-12-11,mo_governor_seoc_activation,11,10,1,0,10,0,1,0,HTTP 503,health/1
-2026-12-12,airnow_hourly,21,21,0,24,81,0,0,0,,health/1
-2026-12-12,army_article_297076,21,20,1,0,20,0,0,1,HTTP 403,health/1
-2026-12-12,army_article_297078,21,20,1,0,20,0,0,1,HTTP 403,health/1
-2026-12-12,army_article_297079,21,20,1,0,20,0,0,1,HTTP 403,health/1
-2026-12-12,army_article_297080,21,20,1,0,20,0,0,1,HTTP 403,health/1
-2026-12-12,army_asc_updates,21,20,1,0,20,0,0,1,HTTP 403,health/1
-2026-12-12,epa_air_cassette_results,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,epa_air_stations,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,epa_news_initial_air,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,epa_osc_documents,21,20,1,0,20,0,1,0,"ConnectTimeout: HTTPSConnectionPool(host='response.epa.gov', port=443): Max retries exceeded with url: /site/doc_list.aspx?site_id=17211 (Caused by ConnectTimeoutError(<HTTPSConnection(host='response.epa.gov', port=443) at 0x737b07a73980>, 'Connection to response.epa.gov timed out. (connect timeout=60)'))",health/1
-2026-12-12,epa_osc_site,21,20,1,0,20,0,1,0,"ConnectTimeout: HTTPSConnectionPool(host='response.epa.gov', port=443): Max retries exceeded with url: /site/site_profile.aspx?site_id=17211 (Caused by ConnectTimeoutError(<HTTPSConnection(host='response.epa.gov', port=443) at 0x737b07a67380>, 'Connection to response.epa.gov timed out. (connect timeout=60)'))",health/1
-2026-12-12,epa_soil_nonstructure,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,epa_soil_results,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,epa_soil_sampling,21,0,21,0,0,0,0,21,"ArcGIS error: {'code': 499, 'message': 'Token Required', 'messageCode': 'GWM_0003', 'details': ['Token Required']}",health/1
-2026-12-12,epa_viewer_experience,21,21,0,1,20,0,0,0,,health/1
-2026-12-12,epa_viewer_webmap,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,epa_water_locations,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,epa_xact_metals,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,iem_asos,21,21,0,2,40,0,0,0,,health/1
-2026-12-12,iepa_pdf_77827,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,iepa_pdf_78382,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,iepa_updates,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,iowa_hhs_lead,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,iowa_hsemd_resources,21,21,0,0,21,0,0,0,,health/1
+2026-12-12,airnow_hourly,22,22,0,25,85,0,0,0,,health/1
+2026-12-12,army_article_297076,22,21,1,0,21,0,0,1,HTTP 403,health/1
+2026-12-12,army_article_297078,22,21,1,0,21,0,0,1,HTTP 403,health/1
+2026-12-12,army_article_297079,22,21,1,0,21,0,0,1,HTTP 403,health/1
+2026-12-12,army_article_297080,22,21,1,0,21,0,0,1,HTTP 403,health/1
+2026-12-12,army_asc_updates,22,21,1,0,21,0,0,1,HTTP 403,health/1
+2026-12-12,epa_air_cassette_results,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,epa_air_stations,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,epa_news_initial_air,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,epa_osc_documents,22,21,1,0,21,0,1,0,"ConnectTimeout: HTTPSConnectionPool(host='response.epa.gov', port=443): Max retries exceeded with url: /site/doc_list.aspx?site_id=17211 (Caused by ConnectTimeoutError(<HTTPSConnection(host='response.epa.gov', port=443) at 0x737b07a73980>, 'Connection to response.epa.gov timed out. (connect timeout=60)'))",health/1
+2026-12-12,epa_osc_site,22,21,1,0,21,0,1,0,"ConnectTimeout: HTTPSConnectionPool(host='response.epa.gov', port=443): Max retries exceeded with url: /site/site_profile.aspx?site_id=17211 (Caused by ConnectTimeoutError(<HTTPSConnection(host='response.epa.gov', port=443) at 0x737b07a67380>, 'Connection to response.epa.gov timed out. (connect timeout=60)'))",health/1
+2026-12-12,epa_soil_nonstructure,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,epa_soil_results,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,epa_soil_sampling,22,0,22,0,0,0,0,22,"ArcGIS error: {'code': 499, 'message': 'Token Required', 'messageCode': 'GWM_0003', 'details': ['Token Required']}",health/1
+2026-12-12,epa_viewer_experience,22,22,0,1,21,0,0,0,,health/1
+2026-12-12,epa_viewer_webmap,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,epa_water_locations,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,epa_xact_metals,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,iem_asos,22,22,0,2,42,0,0,0,,health/1
+2026-12-12,iepa_pdf_77827,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,iepa_pdf_78382,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,iepa_updates,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,iowa_hhs_lead,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,iowa_hsemd_resources,22,22,0,0,22,0,0,0,,health/1
 2026-12-12,linked_docs,2,2,0,0,44,0,0,0,,health/1
-2026-12-12,metar_awc,21,21,0,10,11,0,0,0,,health/1
-2026-12-12,mo_dnr_detonation,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,mo_governor_new_details,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,mo_governor_post_detonation,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,mo_governor_public_animal_health,21,21,0,0,21,0,0,0,,health/1
-2026-12-12,mo_governor_seoc_activation,21,21,0,0,21,0,0,0,,health/1
+2026-12-12,metar_awc,22,22,0,11,11,0,0,0,,health/1
+2026-12-12,mo_dnr_detonation,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,mo_governor_new_details,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,mo_governor_post_detonation,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,mo_governor_public_animal_health,22,22,0,0,22,0,0,0,,health/1
+2026-12-12,mo_governor_seoc_activation,22,22,0,0,22,0,0,0,,health/1
