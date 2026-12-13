@@ -17,8 +17,10 @@ changes.
 - **Gap.** About 22 hours of runs were lost, from the last good commit at
   **11 Dec 04:47 UTC** to the first good run starting **12 Dec 03:07 UTC**. The gap stays a
   gap (K6). Whatever changed and changed back in that window is not in the archive.
-  - IEM ASOS weather is re-fetched by day, so those hours can still be filled from IEM's own
-    archive.
+  - IEM ASOS weather is fetched by completed UTC day (yesterday and the day before, every run),
+    so the scheduled runs refill it without manual work. 11 Dec was captured on 12 Dec 03:17
+    and 10:10 UTC with all 24 hours for all five stations. 12 Dec 00:00-03:07 UTC is fetched
+    on 13 Dec. Hourly airport weather therefore has no lasting gap.
   - METAR, AirNow and page states from those hours are not recoverable.
 - **Alert spam.** Alerts did fire, but noisily: one "capture run crashed" issue per run
   (46 in all). The watchdog's "capture stale" issue opened and later closed.
