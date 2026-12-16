@@ -130,5 +130,11 @@
     "fetched_at_utc": "2026-12-15T00:10:10.697432+00:00",
     "file": "iem_asos/2026-12-15/2026-12-14__20261215T001010Z__a506856bda98.csv",
     "sha256": "a506856bda985c6dcb5dbac487d7048f3e3573cb6cc1291c486706c5400b0ae0"
+  },
+  "2026-12-15": {
+    "change_sha256": "9ffa446c46846a04bb110140d178beb91ef791a03cb0d0ecee17bacdba1bfe8b",
+    "fetched_at_utc": "2026-12-16T00:10:03.078615+00:00",
+    "file": "iem_asos/2026-12-16/2026-12-15__20261216T001003Z__9ffa446c4684.csv",
+    "sha256": "9ffa446c46846a04bb110140d178beb91ef791a03cb0d0ecee17bacdba1bfe8b"
   }
 }
