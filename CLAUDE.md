@@ -57,7 +57,7 @@ uv run konis verify [--assets-json F]  # re-hash raw files vs manifests (+ docs-
 | `src/konis/alerts.py` | GitHub Issue alerts, two-in-a-row rule (ADR 0014) |
 | `src/konis/guards.py`, `geo.py`, `config.py` | push guards; great-circle math; fixed constants |
 | `data/raw/<source_id>/<date>/` | raw files + `.manifest.json`; `_latest.json` per source |
-| `data/curated/` | `xact_lead`, `airnow_hourly`, `weather_obs`, `epa_sampling_results`, `ingestion_health`, `seismic_triggers` (CSV); `transect_partB.md` |
+| `data/curated/` | `xact_lead`, `airnow_hourly_YYYY-Www` (weekly), `weather_obs`, `epa_sampling_results`, `ingestion_health`, `seismic_triggers` (CSV); `transect_partB.md` |
 | `data/seed/`, `data/reference/` | hand-transcribed figures; one-off reference checks |
 | `docs/results/` | analysis reports (named with the data-cut commit) |
 | `.github/workflows/` | `ingest_live` (capture, parse, Part B, alerts), `watchdog`, `release_weekly` (ADR 0015), `site` (Pages, ADR 0016), `ci` |
@@ -73,7 +73,8 @@ uv run konis verify [--assets-json F]  # re-hash raw files vs manifests (+ docs-
   the token.
 - **Alerts.** `capture-failure` issues open after two consecutive failed runs and close after
   two consecutive successes. A run that produces no summary (timeout, crash) keeps one open
-  `capture run crashed` issue, commented on repeat and closed by the next good run. `resuspension-episode` issues open when an ADR 0012 Part B episode
+  `capture run crashed` issue (also when a run captured but could not push), commented on
+  repeat and closed by the next pushed run. "capture stale" closes only after a push. `resuspension-episode` issues open when an ADR 0012 Part B episode
   completes. `capture stale` comes from the watchdog.
 - **Large files.** `data/_external_staging/` (gitignored) -> release `docs-archive`, uploaded
   before the commit; the manifest records the asset name.
@@ -88,7 +89,7 @@ CSV format · 0007 AirNow curated, network limits · 0008 linked-document harves
 0009 Xact x wind (run: undefined, no comparison group) · 0010 curated weather ·
 0011 seismic detonation time · 0012 transect by distance (Part A done; Part B live) ·
 0013 Missouri and Army ASC sources, T0 confirmed · 0014 two-in-a-row alerts, Army model seed ·
-0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources · 0019 EPA sampling-result layers · 0020 curated sampling results · 0021 EPA layer changes 7 Dec (soil results, water blocked) · 0022 11-12 Dec outage, fail-fast hosts.
+0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources · 0019 EPA sampling-result layers · 0020 curated sampling results · 0021 EPA layer changes 7 Dec (soil results, water blocked) · 0022 11-12 Dec outage, fail-fast hosts · 0023 16-26 Dec outage, weekly AirNow files, pushed-only health.
 
 ## Conventions
 

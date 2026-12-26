@@ -11,5 +11,6 @@ if __name__ == "__main__":
         s = json.load(fh)
     url = (f"{os.environ.get('GITHUB_SERVER_URL', '')}/{os.environ.get('GITHUB_REPOSITORY', '')}"
            f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
-    for a in raise_alerts(s["sources"], s["run_id"], url):
+    pushed = os.environ.get("KONIS_PUSHED", "true") == "true"
+    for a in raise_alerts(s["sources"], s["run_id"], url, pushed=pushed):
         print("alert:", a)

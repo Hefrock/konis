@@ -137,7 +137,28 @@ def build(raw_root: Path = Path("data/raw")) -> pl.DataFrame:
     return df.sort(["valid_hour_utc", "parameter", "aqsid", "revision"])
 
 
-def write(df: pl.DataFrame, out: Path = Path("data/curated/airnow_hourly.csv")) -> Path:
-    out.parent.mkdir(parents=True, exist_ok=True)
-    df.write_csv(out)
-    return out
+def _week(v: str) -> str:
+    y, w, _ = datetime.fromisoformat(v).isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def write(df: pl.DataFrame, out_dir: Path = Path("data/curated")) -> Path:
+    """One CSV per ISO week of `valid_hour_utc`: airnow_hourly_YYYY-Www.csv (ADR 0023).
+
+    A single file passed the 10 MiB push guard on 16 Dec 2026 and blocked every capture
+    commit; a week of rows is about 3.5 MB. Files for weeks no longer present, and the old
+    single airnow_hourly.csv, are removed so the folder always matches the rebuild.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    keep = set()
+    if df.height:
+        wk = df.with_columns(pl.col("valid_hour_utc").map_elements(_week, return_dtype=pl.Utf8)
+                             .alias("_wk"))
+        for w in sorted(set(wk["_wk"].to_list())):
+            p = out_dir / f"airnow_hourly_{w}.csv"
+            wk.filter(pl.col("_wk") == w).drop("_wk").write_csv(p)
+            keep.add(p.name)
+    for old in [out_dir / "airnow_hourly.csv", *out_dir.glob("airnow_hourly_*.csv")]:
+        if old.exists() and old.name not in keep:
+            old.unlink()
+    return out_dir / "airnow_hourly_*.csv"

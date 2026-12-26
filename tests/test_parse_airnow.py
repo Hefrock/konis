@@ -41,3 +41,18 @@ def test_time_mismatch_and_negative_flagged(tmp_path):
     _w(tmp_path, "2026112519", "20:00", ROW.format(v="-1.0"))
     r = airnow.build(tmp_path).row(0, named=True)
     assert r["time_mismatch"] and r["negative_value"] and r["latitude"] is None
+
+
+def test_write_splits_by_month_and_removes_stale(tmp_path):
+    import polars as pl
+
+    from konis.parse import airnow
+    df = pl.DataFrame({"valid_hour_utc": ["2026-11-29T23:00:00+00:00", "2026-11-30T00:00:00+00:00",
+                                          "2026-12-02T05:00:00+00:00"], "value_reported": [1, 2, 3]})
+    (tmp_path / "airnow_hourly.csv").write_text("old")
+    (tmp_path / "airnow_hourly_2026-W40.csv").write_text("stale")
+    airnow.write(df, tmp_path)
+    names = sorted(p.name for p in tmp_path.iterdir())
+    # Sun 29 Nov 2026 is ISO week 48; Mon 30 Nov and 2 Dec are week 49.
+    assert names == ["airnow_hourly_2026-W48.csv", "airnow_hourly_2026-W49.csv"]
+    assert pl.read_csv(tmp_path / "airnow_hourly_2026-W49.csv").height == 2

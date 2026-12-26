@@ -44,3 +44,16 @@ def test_mixed_outcomes_in_one_run_count_as_failed(tmp_path):
         {"source_id": "a", "status": "stored", "fetched_at_utc": "2026-11-26T10:00:00+00:00"},
         {"source_id": "a", "status": "error", "fetched_at_utc": "2026-11-26T10:00:05+00:00"}])
     assert previous_status("a", "r2", tmp_path) is False
+
+
+@pytest.mark.parametrize("pushed,closes", [(True, True), (False, False)])
+def test_stale_issue_closes_only_after_a_push(monkeypatch, pushed, closes):
+    """16-26 Dec 2026: blocked pushes closed the watchdog's issue 40 times (ADR 0023)."""
+    from konis import alerts
+    calls = []
+    monkeypatch.setattr(alerts, "_open_issues", lambda: {"capture stale": 7})
+    monkeypatch.setattr(alerts, "_gh", lambda *a: calls.append(a) or "")
+    monkeypatch.setattr(alerts, "previous_status", lambda *a, **k: True)
+    alerts.raise_alerts({"src": {"ok": True}}, "r1", "u", pushed=pushed)
+    closed = [c for c in calls if c[:3] == ("issue", "close", "7")]
+    assert bool(closed) is closes
