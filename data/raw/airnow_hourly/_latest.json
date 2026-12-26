@@ -2867,6 +2867,12 @@
     "file": "airnow_hourly/2026-12-26/2026122603__20261226T043944Z__0ef22b968c35.dat",
     "sha256": "0ef22b968c35bb9de0eb4d71a2c64f29decb41cacc4acd3604f770557be0a66f"
   },
+  "2026122604": {
+    "change_sha256": "263cdd32eb9203d868b2a4e4cc903640c1e2ea83be6c726002fe29524f7011eb",
+    "fetched_at_utc": "2026-12-26T05:09:48.664560+00:00",
+    "file": "airnow_hourly/2026-12-26/2026122604__20261226T050948Z__263cdd32eb92.dat",
+    "sha256": "263cdd32eb9203d868b2a4e4cc903640c1e2ea83be6c726002fe29524f7011eb"
+  },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
     "fetched_at_utc": "2026-11-25T22:52:17.350705+00:00",
