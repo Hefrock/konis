@@ -72,7 +72,7 @@ def failure_body(source_id: str, info: dict, run_id: str, run_url: str) -> str:
 
 
 def raise_alerts(summary: dict[str, dict], run_id: str, run_url: str,
-                 dry_run: bool = False) -> list[str]:
+                 dry_run: bool = False, pushed: bool = True) -> list[str]:
     actions: list[str] = []
     try:
         _gh("label", "create", LABEL, "--color", "B60205", "--force",
@@ -100,7 +100,9 @@ def raise_alerts(summary: dict[str, dict], run_id: str, run_url: str,
         elif not info["ok"]:
             actions.append(f"noted failure of {sid} (no issue change)")
     stale = existing.get("capture stale")
-    if stale and not dry_run and any(i["ok"] for i in summary.values()):
+    # Only a run whose commit reached the repository has "resumed" captures. Until 26 Dec
+    # 2026 this closed the watchdog's issue even when the push was blocked (ADR 0023).
+    if stale and not dry_run and pushed and any(i["ok"] for i in summary.values()):
         _gh("issue", "close", str(stale), "--comment", f"Captures resumed with run `{run_id}`.")
         actions.append(f"closed #{stale}")
     return actions

@@ -89,9 +89,11 @@ jobs:
           git diff --cached --quiet || git commit -q -m "data: transect episodes ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
 
       - name: Guards before push
+        id: guard
         run: uv run --frozen konis guard --bot --base "$BASE_SHA"
 
       - name: Push with rebase retry
+        id: push
         run: .github/scripts/push-with-retry.sh "${GITHUB_REF_NAME}"
 
       - name: Alert on newly completed episodes
@@ -111,6 +113,8 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KONIS_PUSHED: ${{ steps.push.outcome == 'success' }}
+          GUARD_OUTCOME: ${{ steps.guard.outcome }}
         run: |
           url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           # One open "capture run crashed" issue at a time: later crashes add a comment, and
@@ -120,12 +124,23 @@ jobs:
                     --search 'in:title "capture run crashed"' --json number -q '.[0].number' || true)
           if [ -f "$RUNNER_TEMP/summary.json" ]; then
             uv run --frozen python -m konis.alerts_cli "$RUNNER_TEMP/summary.json"
+          fi
+          if [ -f "$RUNNER_TEMP/summary.json" ] && [ "$KONIS_PUSHED" = "true" ]; then
             if [ -n "$crash" ]; then
               gh issue close "$crash" --comment "Capture runs complete again: $url" || true
             fi
-          elif [ -n "$crash" ]; then
-            gh issue comment "$crash" --body "Another run did not produce a summary: $url" || true
           else
-            gh issue create --title "capture run crashed" --label capture-failure \
-              --body "The capture step did not produce a summary (often a timeout): $url" || true
+            # No summary (timeout, crash) or captured but not pushed (guard or push failed):
+            # nothing reached the repository (ADR 0022/0023).
+            if [ -f "$RUNNER_TEMP/summary.json" ]; then
+              why="captured but NOT pushed (guard step: ${GUARD_OUTCOME}); nothing reached main"
+            else
+              why="the capture step did not produce a summary (often a timeout)"
+            fi
+            if [ -n "$crash" ]; then
+              gh issue comment "$crash" --body "Another run failed: $why. $url" || true
+            else
+              gh issue create --title "capture run crashed" --label capture-failure \
+                --body "A capture run failed: $why. $url" || true
+            fi
           fi

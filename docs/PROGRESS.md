@@ -63,3 +63,7 @@ Weekly release data-2026-12-07 published (schedule ran ~13.5 h late again).
 runs past the 25-min job limit (ADR 0022: fail-fast hosts, single crash issue). EPA soil-
 submissions layer went private during the gap (retired). EPA web map description (9 Dec) now
 names the water, air-cassette, Xact and soil layers.
+26 Dec: 10-day outage found: 16 Dec 07:37 to 26 Dec, every run blocked by the 10 MiB guard
+(curated airnow_hourly.csv); alerts were auto-closed by unpushed runs. Fix: weekly AirNow files,
+healthy = pushed (ADR 0023). To do: backfill IEM ASOS and AirNow for the gap (owner OK); split
+weather_obs.csv before ~mid-Feb.
