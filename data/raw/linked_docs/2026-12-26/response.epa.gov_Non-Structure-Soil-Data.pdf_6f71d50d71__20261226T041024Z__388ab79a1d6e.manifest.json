@@ -1,0 +1,27 @@
+{
+  "bytes": 120441,
+  "change_sha256": "388ab79a1d6e2064601e7e8240954b8c4dccf6615dd0366ae70e2d30e747fd65",
+  "content_type": "application/pdf",
+  "fetched_at_utc": "2026-12-26T04:10:24.965100+00:00",
+  "file": "response.epa.gov_Non-Structure-Soil-Data.pdf_6f71d50d71__20261226T041024Z__388ab79a1d6e.pdf",
+  "final_url": "https://response.epa.gov/sites/17211/files/Non-Structure%20Soil%20Data.pdf",
+  "key": "response.epa.gov_Non-Structure-Soil-Data.pdf_6f71d50d71",
+  "kind": "linked_doc",
+  "parent_raw_sha256": "8c404f60d23571607cc2b5781aaa6d534ddb51bb78671cd67aff17e523fa7b6a",
+  "parent_source_id": "epa_osc_site",
+  "parent_url": "https://response.epa.gov/site/site_profile.aspx?site_id=17211",
+  "publisher": "response.epa.gov",
+  "run_id": "gh-51894509730-1",
+  "sha256": "388ab79a1d6e2064601e7e8240954b8c4dccf6615dd0366ae70e2d30e747fd65",
+  "source_id": "linked_docs",
+  "state": {
+    "bytes": 120441,
+    "etag": null,
+    "last_checked_utc": "2026-12-26T04:10:24.965100+00:00",
+    "last_modified": null,
+    "sha256": "388ab79a1d6e2064601e7e8240954b8c4dccf6615dd0366ae70e2d30e747fd65",
+    "url": "https://response.epa.gov/sites/17211/files/Non-Structure%20Soil%20Data.pdf"
+  },
+  "tier": "T1",
+  "url": "https://response.epa.gov/sites/17211/files/Non-Structure%20Soil%20Data.pdf"
+}

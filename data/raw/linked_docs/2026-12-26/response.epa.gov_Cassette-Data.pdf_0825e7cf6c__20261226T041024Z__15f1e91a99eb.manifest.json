@@ -1,0 +1,27 @@
+{
+  "bytes": 99308,
+  "change_sha256": "15f1e91a99ebb012f1a8b7ac2d0a620a1255f5c6b34457adeb3b0e894ec0e90c",
+  "content_type": "application/pdf",
+  "fetched_at_utc": "2026-12-26T04:10:24.965100+00:00",
+  "file": "response.epa.gov_Cassette-Data.pdf_0825e7cf6c__20261226T041024Z__15f1e91a99eb.pdf",
+  "final_url": "https://response.epa.gov/sites/17211/files/Cassette%20Data.pdf",
+  "key": "response.epa.gov_Cassette-Data.pdf_0825e7cf6c",
+  "kind": "linked_doc",
+  "parent_raw_sha256": "7664b37003107d4d79adea6c4289f9154d1a671ad96429d3cc1f21f7f1335f56",
+  "parent_source_id": "epa_osc_documents",
+  "parent_url": "https://response.epa.gov/site/doc_list.aspx?site_id=17211",
+  "publisher": "response.epa.gov",
+  "run_id": "gh-51894509730-1",
+  "sha256": "15f1e91a99ebb012f1a8b7ac2d0a620a1255f5c6b34457adeb3b0e894ec0e90c",
+  "source_id": "linked_docs",
+  "state": {
+    "bytes": 99308,
+    "etag": null,
+    "last_checked_utc": "2026-12-26T04:10:24.965100+00:00",
+    "last_modified": null,
+    "sha256": "15f1e91a99ebb012f1a8b7ac2d0a620a1255f5c6b34457adeb3b0e894ec0e90c",
+    "url": "https://response.epa.gov/sites/17211/files/Cassette%20Data.pdf"
+  },
+  "tier": "T1",
+  "url": "https://response.epa.gov/sites/17211/files/Cassette%20Data.pdf"
+}

@@ -136,5 +136,17 @@
     "fetched_at_utc": "2026-12-16T00:10:03.078615+00:00",
     "file": "iem_asos/2026-12-16/2026-12-15__20261216T001003Z__9ffa446c4684.csv",
     "sha256": "9ffa446c46846a04bb110140d178beb91ef791a03cb0d0ecee17bacdba1bfe8b"
+  },
+  "2026-12-24": {
+    "change_sha256": "11384fc0811186f423df962982849098e0886dc6adbae4d57127f8cedbd9b6e8",
+    "fetched_at_utc": "2026-12-26T04:10:19.814964+00:00",
+    "file": "iem_asos/2026-12-26/2026-12-24__20261226T041019Z__11384fc08111.csv",
+    "sha256": "11384fc0811186f423df962982849098e0886dc6adbae4d57127f8cedbd9b6e8"
+  },
+  "2026-12-25": {
+    "change_sha256": "d2371dce332dcd279dafe66d7ba9726014e7b09c49823becb4af9a2f26b8a33e",
+    "fetched_at_utc": "2026-12-26T04:10:19.814964+00:00",
+    "file": "iem_asos/2026-12-26/2026-12-25__20261226T041019Z__d2371dce332d.csv",
+    "sha256": "d2371dce332dcd279dafe66d7ba9726014e7b09c49823becb4af9a2f26b8a33e"
   }
 }

@@ -1,0 +1,27 @@
+{
+  "bytes": 133884,
+  "change_sha256": "c45a81982bf218210ee4037d678f73c486fc7db50d6d56d529d9c6ebd1b020b8",
+  "content_type": "application/pdf",
+  "fetched_at_utc": "2026-12-26T04:10:24.965100+00:00",
+  "file": "response.epa.gov_Public-Water-System-Data.pdf_7fbf51919d__20261226T041024Z__c45a81982bf2.pdf",
+  "final_url": "https://response.epa.gov/sites/17211/files/Public%20Water%20System%20Data.pdf",
+  "key": "response.epa.gov_Public-Water-System-Data.pdf_7fbf51919d",
+  "kind": "linked_doc",
+  "parent_raw_sha256": "8c404f60d23571607cc2b5781aaa6d534ddb51bb78671cd67aff17e523fa7b6a",
+  "parent_source_id": "epa_osc_site",
+  "parent_url": "https://response.epa.gov/site/site_profile.aspx?site_id=17211",
+  "publisher": "response.epa.gov",
+  "run_id": "gh-51894509730-1",
+  "sha256": "c45a81982bf218210ee4037d678f73c486fc7db50d6d56d529d9c6ebd1b020b8",
+  "source_id": "linked_docs",
+  "state": {
+    "bytes": 133884,
+    "etag": null,
+    "last_checked_utc": "2026-12-26T04:10:24.965100+00:00",
+    "last_modified": null,
+    "sha256": "c45a81982bf218210ee4037d678f73c486fc7db50d6d56d529d9c6ebd1b020b8",
+    "url": "https://response.epa.gov/sites/17211/files/Public%20Water%20System%20Data.pdf"
+  },
+  "tier": "T1",
+  "url": "https://response.epa.gov/sites/17211/files/Public%20Water%20System%20Data.pdf"
+}

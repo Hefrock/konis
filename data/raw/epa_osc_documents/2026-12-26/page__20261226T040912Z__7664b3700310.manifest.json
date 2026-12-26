@@ -1,0 +1,16 @@
+{
+  "bytes": 86605,
+  "change_sha256": "00787b5168c57cc4c78c44d09202009f8424b4d4979e631081860578e6441075",
+  "content_type": "text/html; charset=utf-8",
+  "fetched_at_utc": "2026-12-26T04:09:12.731335+00:00",
+  "file": "page__20261226T040912Z__7664b3700310.html",
+  "final_url": "https://response.epa.gov/site/doc_list.aspx?site_id=17211",
+  "key": "page",
+  "kind": "page",
+  "publisher": "EPA On-Scene Coordinator",
+  "run_id": "gh-51894509730-1",
+  "sha256": "7664b37003107d4d79adea6c4289f9154d1a671ad96429d3cc1f21f7f1335f56",
+  "source_id": "epa_osc_documents",
+  "tier": "T1",
+  "url": "https://response.epa.gov/site/doc_list.aspx?site_id=17211"
+}

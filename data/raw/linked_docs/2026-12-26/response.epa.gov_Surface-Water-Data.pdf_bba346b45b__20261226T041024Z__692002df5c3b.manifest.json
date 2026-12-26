@@ -1,0 +1,27 @@
+{
+  "bytes": 212426,
+  "change_sha256": "692002df5c3bed158a649cb4816ff394f3c67fe67f5ec00f3db9ab411b4362b3",
+  "content_type": "application/pdf",
+  "fetched_at_utc": "2026-12-26T04:10:24.965100+00:00",
+  "file": "response.epa.gov_Surface-Water-Data.pdf_bba346b45b__20261226T041024Z__692002df5c3b.pdf",
+  "final_url": "https://response.epa.gov/sites/17211/files/Surface%20Water%20Data.pdf",
+  "key": "response.epa.gov_Surface-Water-Data.pdf_bba346b45b",
+  "kind": "linked_doc",
+  "parent_raw_sha256": "8c404f60d23571607cc2b5781aaa6d534ddb51bb78671cd67aff17e523fa7b6a",
+  "parent_source_id": "epa_osc_site",
+  "parent_url": "https://response.epa.gov/site/site_profile.aspx?site_id=17211",
+  "publisher": "response.epa.gov",
+  "run_id": "gh-51894509730-1",
+  "sha256": "692002df5c3bed158a649cb4816ff394f3c67fe67f5ec00f3db9ab411b4362b3",
+  "source_id": "linked_docs",
+  "state": {
+    "bytes": 212426,
+    "etag": null,
+    "last_checked_utc": "2026-12-26T04:10:24.965100+00:00",
+    "last_modified": null,
+    "sha256": "692002df5c3bed158a649cb4816ff394f3c67fe67f5ec00f3db9ab411b4362b3",
+    "url": "https://response.epa.gov/sites/17211/files/Surface%20Water%20Data.pdf"
+  },
+  "tier": "T1",
+  "url": "https://response.epa.gov/sites/17211/files/Surface%20Water%20Data.pdf"
+}
