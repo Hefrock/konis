@@ -70,3 +70,6 @@ weather_obs.csv before ~mid-Feb.
 27 Dec: backfill (ADR 0024): IEM ASOS 16-23 Dec (8 days; IEM itself lacks KBRL on 16 Dec and some hours
 at other stations) and AirNow 252 hours (11 Dec 04-22 and 16 Dec 07 to 25 Dec 23 UTC), run backfill-20261227-gap.
 Not recoverable: page/layer/METAR states in both outages.
+27 Dec: six EPA results PDFs (26 Dec) cross-checked against layers (agree where they overlap);
+selected figures in data/seed/epa_results_pdfs_20261226.csv; README and status page updated
+(ADR 0025). Water: 25 Nov all ND; later and some pre-detonation samples have measured values.

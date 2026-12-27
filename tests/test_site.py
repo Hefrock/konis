@@ -80,3 +80,17 @@ def test_lab_results_counts_current_rows_by_label(tmp_path):
     assert out["Water"]["counts"] == [("NON DETECT", 2)] and out["Water"]["n"] == 2
     assert dict(out["Soil, away from buildings"]["counts"]) == {"below background": 1,
                                                                 "pending": 1}
+
+
+def test_pdf_results_reads_seed_in_label_order(tmp_path):
+    from konis.site import pdf_results
+    d = tmp_path / "data/seed"
+    d.mkdir(parents=True)
+    (d / "epa_results_pdfs_20261226.csv").write_text(
+        "quantity,value,units,detail,source_url,raw_file,raw_sha256,page,transcribed_by,"
+        "transcribed_utc,note\n"
+        "pws_post_max,7.47,ug/L,x,u,linked_docs/a.pdf,s,1,k,2026-12-27,\n"
+        "air_filter_locations_all_nd,39,locations,x,u,linked_docs/b.pdf,s,1,k,2026-12-27,\n"
+        "not_shown,1,x,x,u,f,s,1,k,2026-12-27,\n")
+    out = pdf_results(tmp_path)
+    assert [x["quantity"] for x in out] == ["air_filter_locations_all_nd", "pws_post_max"]

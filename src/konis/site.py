@@ -160,6 +160,28 @@ def lab_results(curated: Path) -> list[dict]:
     return out
 
 
+PDF_LABELS = {  # seed quantity -> plain label (ADR 0025); rows not listed are not shown
+    "air_filter_locations_all_nd": "Air filters: locations, all non-detect",
+    "water_25nov_all_nd": "Water sampled 25 Nov: results, all non-detect",
+    "pws_pre_records": "Public water intakes before the detonation: results (all non-detect)",
+    "pws_post_detected": "Public water intakes after: results measured (26-30 Nov)",
+    "pws_post_max": "Public water intakes after: highest",
+    "sw_pre_detected": "Lakes and rivers before the detonation: results measured (22-24 Nov)",
+    "sw_pre_max": "Lakes and rivers before: highest",
+    "sw_post_detected": "Lakes and rivers after: results measured (26 Nov)",
+    "sw_post_max": "Lakes and rivers after: highest",
+    "soil_rml_stated": "Soil comparison level stated by EPA (RML)",
+    "res_soil_max_post_sw_10_15mi": "Home yard soil, southwest 10-15 miles: highest after",
+    "soil_post_results_pending": "Soil away from buildings: results still pending",
+}
+
+
+def pdf_results(root: Path) -> list[dict]:
+    """Figures copied from EPA's results documents (data/seed, with file, sha256, page)."""
+    rows = {r["quantity"]: r for r in _rows(root / "data/seed/epa_results_pdfs_20261226.csv")}
+    return [{**rows[q], "label": lab} for q, lab in PDF_LABELS.items() if q in rows]
+
+
 def gone_pages(raw: Path, logs: Path | None = None) -> list[dict]:
     """Sources retired because the publisher removed the page (ADR 0018), with the last
     archived copy. Reads the source registry and raw manifests only."""
@@ -270,6 +292,7 @@ def build(out: Path, root: Path = Path(".")) -> Path:
     docs = documents(raw)
     gone = gone_pages(raw, root / "data/capture_log")
     labs = lab_results(curated)
+    pdfs = pdf_results(root)
     hrows = [r for r in hrows if r["source_id"] not in {g["source_id"] for g in gone}]
     seed = _rows(root / "data/seed/army_model_20261124.csv")
     area = {r["quantity"]: r["value"] for r in seed}
@@ -308,6 +331,21 @@ def build(out: Path, root: Path = Path(".")) -> Path:
             + f'</td><td>{_e(x["updated"][:16].replace("T", " "))}</td></tr>' for x in labs)
         + f'</table></div><p class="muted">Data table: <a href="{BLOB}/data/curated/'
         'epa_sampling_results.csv">epa_sampling_results.csv</a>.</p>')
+    pdfs_html = "" if not pdfs else (
+        "<h3>From EPA's results documents (posted by 26 December)</h3><p>Copied by hand from "
+        "six summary PDFs on EPA's response site, each figure with its archived file and page. "
+        "Values are as EPA published them; konis does not say what caused any value or "
+        "whether it is a health concern. EPA's residential summary uses reporting limits in "
+        "place of non-detects in its averages and minimums.</p>"
+        '<div class="tablewrap"><table><tr><th>Figure</th><th>Value</th></tr>'
+        + "".join(
+            f'<tr><td>{_e(x["label"])} <span class="muted">(<a href="{BLOB}/data/raw/'
+            f'{_e(x["raw_file"])}">PDF</a>, p. {_e(x["page"])})</span></td>'
+            f'<td style="white-space:nowrap">{_e(x["value"])}'
+            + ("" if x["units"] in ("records", "locations") else f' {_e(x["units"])}')
+            + "</td></tr>" for x in pdfs)
+        + f'</table></div><p class="muted">All figures: <a href="{BLOB}/data/seed/'
+        'epa_results_pdfs_20261226.csv">epa_results_pdfs_20261226.csv</a>.</p>')
     gone_html = "" if not gone else (
         "<h2>Pages that have disappeared</h2><p>Official pages that stopped loading after konis "
         "archived them. &ldquo;Last loaded&rdquo; is the last time the page opened; it had not "
@@ -360,6 +398,7 @@ decimal place and shows these values as 0.0. Data table:
 <a href="{BLOB}/data/curated/xact_lead.csv">xact_lead.csv</a>.</p>
 
 {labs_html}
+{pdfs_html}
 <h2>Capture health{f", {day}" if day else ""}</h2>
 <p>{"All sources captured in every run so far today." if not failing else
 f"{len(failing)} source(s) had at least one failed run today; a single failure is usually a "
