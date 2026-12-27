@@ -90,7 +90,7 @@ CSV format · 0007 AirNow curated, network limits · 0008 linked-document harves
 0009 Xact x wind (run: undefined, no comparison group) · 0010 curated weather ·
 0011 seismic detonation time · 0012 transect by distance (Part A done; Part B live) ·
 0013 Missouri and Army ASC sources, T0 confirmed · 0014 two-in-a-row alerts, Army model seed ·
-0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources · 0019 EPA sampling-result layers · 0020 curated sampling results · 0021 EPA layer changes 7 Dec (soil results, water blocked) · 0022 11-12 Dec outage, fail-fast hosts · 0023 16-26 Dec outage, weekly AirNow files, pushed-only health · 0024 backfill from IEM/AirNow archives.
+0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources · 0019 EPA sampling-result layers · 0020 curated sampling results · 0021 EPA layer changes 7 Dec (soil results, water blocked) · 0022 11-12 Dec outage, fail-fast hosts · 0023 16-26 Dec outage, weekly AirNow files, pushed-only health · 0024 backfill from IEM/AirNow archives · 0025 EPA results PDFs (seed).
 
 ## Conventions
 

@@ -46,7 +46,7 @@ like a password or access key is blanked out before saving, and files too large 
 repository are kept on a release page instead (details in [`CLAUDE.md`](CLAUDE.md)).
 Nothing is filled in or smoothed: a gap stays a gap.
 
-## What it has found so far (as of 1 December 2026)
+## What it has found so far (as of 27 December 2026)
 
 - **Detonation time.** About 9:00 a.m. CST on 25 November (15:00 UTC), as the Army states. A
   public seismometer and microphone 37 km away recorded ground motion at 15:00:38 UTC and the
@@ -61,22 +61,36 @@ Nothing is filled in or smoothed: a gap stays a gap.
   - EPA's map has shown no new readings since 27 November at 7:21 a.m. CST (13:21 UTC), after
     gaps of about 10 and 16 hours on 26-27 November. EPA has not said why; it does not mean
     the air was measured and found clean.
-- **EPA's first laboratory results.** By 30 November EPA had posted results on its public
-  maps, and konis has archived them since 1 December. As EPA published them:
-  - **Air filters** collected during the event: all 39 reported as "NON DETECT".
-  - **Water:** 64 of 69 locations reported as "NON DETECT"; the other 5 are listed as
-    "Pending Sampling on 11/28/26".
-  - **Soil** at EPA's "non-structure" locations (away from buildings): 57 of 61 marked "below
-    background"; 4 pending.
+- **EPA's laboratory results.** EPA has published results in two places: on its response maps
+  (archived since 1 December) and in six summary documents posted on its response site by
+  26 December. Where both cover the same samples, they agree. As EPA published them:
+  - **Air filters** collected during the event: all 39 locations reported as non-detect.
+  - **Soil** away from buildings: lead in mg/kg before and after the detonation at 61
+    locations. 57 are marked "below background" on the map, and 4 post-detonation results are
+    still pending. EPA's soil document states its comparison level: "RML for Lead in soil is
+    200 mg/kg".
+  - **Water.** All 85 results from samples taken on 25 November are non-detect. Later samples
+    include some low measured values, and so did some samples taken *before* the detonation:
+    - public water system intakes: 40 pre-detonation results, all non-detect; 108 after, of
+      which 8 (26-30 November) were measured at 1.02-7.47 µg/L;
+    - lakes, rivers and creeks: 37 pre-detonation results, of which 5 (22-24 November) were
+      measured at 1.01-7.54 µg/L; 191 after, of which 13 (all 26 November) were measured at up
+      to 6.36 µg/L.
+  - **Homes** (yard soil, tap water, indoor and outdoor dust), summarised by area. The highest
+    values listed are in yard soil southwest 10-15 miles: up to 1,300 mg/kg after the detonation
+    (up to 199 before). EPA's summary notes that "reporting limits were used where results came
+    back non-detect".
 
-  The maps do not give the detection limits or background levels behind these labels, so they
-  cannot be turned into numbers or compared with health standards from the maps alone. Earlier versions of
-  these maps, before 1 December, were not captured.
+  These are EPA's figures as published, copied with page references in
+  [`data/seed/epa_results_pdfs_20261226.csv`](data/seed/epa_results_pdfs_20261226.csv). konis
+  does not say what caused any value or whether any is a health concern: that is for EPA and
+  state health agencies. EPA has not published detection limits for every result, and versions
+  of its maps from before 1 December were not captured.
 - **Army deposition model.** Before the detonation, the Army modelled lead settling on surfaces
   above EPA's floor-dust level (5 µg/ft²) over about 148 square miles, and above the
   window-sill level (100 µg/ft²) over about 27 square miles, in a band running south-west. This
-  is a model, not a measurement. EPA's soil results above are the first measurements of what
-  actually settled.
+  is a model, not a measurement. EPA's soil results above are measurements of what is in the
+  soil.
 - **What these monitors cannot tell us.** All four lead monitors sit on one line in the
   direction the wind blew that day, so there is no "not downwind" monitor to compare against.
   The regular particle monitors in the region measure dust, not lead, and none is in the
@@ -94,6 +108,10 @@ Everything is in this repository:
   air quality, weather, capture health). Every row says which raw file it came from.
 - [`data/seed/`](data/seed/): the few figures copied by hand from documents (for example the
   Army model areas), each citing its source file and page.
+- **Gaps.** Two outages stopped captures: 11 December 04:47 to 12 December 03:07 UTC, and
+  16 December 07:10 to 26 December 04:07 UTC. Airport weather and AirNow air quality for those
+  windows were recovered later from the publishers' own archives (marked as backfilled in their
+  records). Snapshots of official pages and EPA maps from those windows are missing.
 - **Weekly releases** (`data-YYYY-MM-DD`, on the
   [releases page](https://github.com/Hefrock/konis/releases)) are fixed snapshots to cite: each
   has the tables as a zip and a list of every archived file with its fingerprint.
