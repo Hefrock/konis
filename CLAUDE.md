@@ -44,13 +44,14 @@ uv run konis seismic fetch|analyze
 uv run konis release build --out DIR --tag data-YYYY-MM-DD --commit SHA
 uv run konis site build [--out site]   # static status page (ADR 0016)
 uv run konis verify [--assets-json F]  # re-hash raw files vs manifests (+ docs-archive assets)
+uv run konis backfill --source iem_asos|airnow_hourly --start T --end T  # fill gaps (ADR 0024)
 ```
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `src/konis/capture/` | `sources.py` registry, `engine.py` fetchers and checks, `store.py` raw store and redaction, `harvest.py` linked-document harvester |
+| `src/konis/capture/` | `sources.py` registry, `engine.py` fetchers and checks, `store.py` raw store and redaction, `harvest.py` linked-document harvester, `backfill.py` gap backfill |
 | `src/konis/parse/` | curated builders: `xact`, `airnow`, `weather`, `sampling`, `health` |
 | `src/konis/analysis/` | `xact_wind` (ADR 0009), `transect` (ADR 0012) |
 | `src/konis/seismic.py` | detonation-time check (ADR 0011) |
@@ -89,7 +90,7 @@ CSV format · 0007 AirNow curated, network limits · 0008 linked-document harves
 0009 Xact x wind (run: undefined, no comparison group) · 0010 curated weather ·
 0011 seismic detonation time · 0012 transect by distance (Part A done; Part B live) ·
 0013 Missouri and Army ASC sources, T0 confirmed · 0014 two-in-a-row alerts, Army model seed ·
-0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources · 0019 EPA sampling-result layers · 0020 curated sampling results · 0021 EPA layer changes 7 Dec (soil results, water blocked) · 0022 11-12 Dec outage, fail-fast hosts · 0023 16-26 Dec outage, weekly AirNow files, pushed-only health.
+0015 weekly data releases · 0016 status page · 0017 90-day capture backstop · 0018 page change by visible text, retired sources · 0019 EPA sampling-result layers · 0020 curated sampling results · 0021 EPA layer changes 7 Dec (soil results, water blocked) · 0022 11-12 Dec outage, fail-fast hosts · 0023 16-26 Dec outage, weekly AirNow files, pushed-only health · 0024 backfill from IEM/AirNow archives.
 
 ## Conventions
 

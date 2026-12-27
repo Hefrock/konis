@@ -162,6 +162,24 @@ def cmd_verify(a) -> int:
     return 1 if r["problems"] else 0
 
 
+def cmd_backfill(a) -> int:
+    from datetime import UTC, datetime
+
+    from konis.capture.backfill import run_backfill
+    start = datetime.fromisoformat(a.start).replace(tzinfo=UTC)
+    end = datetime.fromisoformat(a.end).replace(tzinfo=UTC)
+    run_id = a.run_id or f"backfill-{datetime.now(UTC):%Y%m%dT%H%M%S}"
+    bad = 0
+    for sid in a.source:
+        out = run_backfill(sid, start, end, run_id)
+        st = {}
+        for o in out:
+            st[o.status] = st.get(o.status, 0) + 1
+            bad += o.status not in ("stored", "unchanged")
+        print(sid, st)
+    return 1 if bad else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="konis")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -199,6 +217,12 @@ def main(argv: list[str] | None = None) -> int:
     ve = sub.add_parser("verify", help="re-hash raw files against their manifests")
     ve.add_argument("--assets-json", help="GitHub release assets JSON for docs-archive")
     ve.set_defaults(fn=cmd_verify)
+    bf = sub.add_parser("backfill", help="fill capture gaps from IEM/AirNow archives (ADR 0024)")
+    bf.add_argument("--source", nargs="+", required=True, choices=["iem_asos", "airnow_hourly"])
+    bf.add_argument("--start", required=True, help="UTC, e.g. 2026-12-16T07:00")
+    bf.add_argument("--end", required=True, help="UTC, exclusive")
+    bf.add_argument("--run-id")
+    bf.set_defaults(fn=cmd_backfill)
     a = p.parse_args(argv)
     return a.fn(a)
 

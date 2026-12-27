@@ -1,0 +1,44 @@
+{
+  "backfill": true,
+  "backfill_as_of": "2026-12-22T00:00:00+00:00",
+  "bytes": 25025,
+  "change_sha256": "ca4058c7524d0dbad607a1ed9431efcd44282aea4aaa76cbf72142d358f2d527",
+  "fetched_at_utc": "2026-12-27T03:04:43.591148+00:00",
+  "file": "2026-12-20__20261227T030443Z__ca4058c7524d.csv",
+  "key": "2026-12-20",
+  "kind": "iem_asos",
+  "params": {
+    "data": "all",
+    "day1": 20,
+    "day2": 21,
+    "direct": "no",
+    "elev": "yes",
+    "format": "onlycomma",
+    "latlon": "yes",
+    "missing": "empty",
+    "month1": 12,
+    "month2": 12,
+    "report_type": [
+      "3",
+      "4"
+    ],
+    "station": [
+      "BRL",
+      "MLI",
+      "OTM",
+      "IRK",
+      "UIN"
+    ],
+    "trace": "T",
+    "tz": "Etc/UTC",
+    "year1": 2026,
+    "year2": 2026
+  },
+  "publisher": "Iowa Environmental Mesonet (FAA/NWS ASOS)",
+  "rows": 120,
+  "run_id": "backfill-20261227-gap",
+  "sha256": "ca4058c7524d0dbad607a1ed9431efcd44282aea4aaa76cbf72142d358f2d527",
+  "source_id": "iem_asos",
+  "tier": "T1",
+  "url": "https://mesonet.agron.iastate.edu"
+}

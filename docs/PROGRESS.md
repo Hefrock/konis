@@ -67,3 +67,6 @@ names the water, air-cassette, Xact and soil layers.
 (curated airnow_hourly.csv); alerts were auto-closed by unpushed runs. Fix: weekly AirNow files,
 healthy = pushed (ADR 0023). To do: backfill IEM ASOS and AirNow for the gap (owner OK); split
 weather_obs.csv before ~mid-Feb.
+27 Dec: backfill (ADR 0024): IEM ASOS 16-23 Dec (8 days; IEM itself lacks KBRL on 16 Dec and some hours
+at other stations) and AirNow 252 hours (11 Dec 04-22 and 16 Dec 07 to 25 Dec 23 UTC), run backfill-20261227-gap.
+Not recoverable: page/layer/METAR states in both outages.
