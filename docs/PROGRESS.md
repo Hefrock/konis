@@ -73,3 +73,7 @@ Not recoverable: page/layer/METAR states in both outages.
 27 Dec: six EPA results PDFs (26 Dec) cross-checked against layers (agree where they overlap);
 selected figures in data/seed/epa_results_pdfs_20261226.csv; README and status page updated
 (ADR 0025). Water: 25 Nov all ND; later and some pre-detonation samples have measured values.
+27 Dec: README and status page restructured for general readers (at-a-glance results first,
+glossary, technical detail lower). ADR 0003 conditions: dry spell then gust occurred (first 10 Dec
+12:53 UTC, KBRL 8.7 m/s after dry 7-9 Dec); EPA soil/air results published. Owner to confirm move
+to daily capture.

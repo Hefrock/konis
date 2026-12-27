@@ -94,3 +94,24 @@ def test_pdf_results_reads_seed_in_label_order(tmp_path):
         "not_shown,1,x,x,u,f,s,1,k,2026-12-27,\n")
     out = pdf_results(tmp_path)
     assert [x["quantity"] for x in out] == ["air_filter_locations_all_nd", "pws_post_max"]
+
+
+def test_glance_cards_use_epa_labels_and_seed(tmp_path):
+    from konis.site import MEDIUM_LABELS, glance
+    d = tmp_path / "data/seed"
+    d.mkdir(parents=True)
+    hdr = ("quantity,value,units,detail,source_url,raw_file,raw_sha256,page,transcribed_by,"
+           "transcribed_utc,note\n")
+    rows = {"water_25nov_all_nd": 85, "pws_post_detected": 8, "sw_post_detected": 13,
+            "pws_post_max": 7.47, "sw_pre_detected": 5, "sw_pre_max": 7.54,
+            "res_soil_max_post_sw_10_15mi": 1300, "soil_rml_stated": 200}
+    (d / "epa_results_pdfs_20261226.csv").write_text(
+        hdr + "".join(f"{k},{v},u,x,u,f,s,1,k,2026-12-27,\n" for k, v in rows.items()))
+    labs = [{"label": MEDIUM_LABELS["air_filter"], "n": 39, "counts": [("NON DETECT", 39)]},
+            {"label": MEDIUM_LABELS["soil_nonstructure"], "n": 61,
+             "counts": [("below background", 57), ("pending", 4)]}]
+    cards = {c["title"]: c for c in glance(labs, tmp_path)}
+    assert cards["Air filters during the event"]["big"] == "all non-detect"
+    assert cards["Soil away from buildings"]["big"] == "57 of 61 below background"
+    assert "Later: 21 measured, up to 7.47" in cards["Water"]["small"]
+    assert cards["Homes (EPA summary by area)"]["big"] == "highest yard soil 1,300 mg/kg"
