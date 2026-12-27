@@ -87,12 +87,14 @@ class RawStore:
              fetched_at: datetime, manifest: dict,
              change_bytes: bytes | None = None,
              state: dict | None = None,
-             external_dir: Path | None = None) -> tuple[bool, str, Path | None]:
+             external_dir: Path | None = None,
+             update_latest: bool = True) -> tuple[bool, str, Path | None]:
         """Store content if it changed since the last stored version for this key.
 
         Change is judged on `change_bytes` (a normalized form with volatile tokens removed)
         when given; the bytes written are always the exact `content` received.
-        Returns (stored, sha256, path).
+        Returns (stored, sha256, path). `update_latest=False` (backfill, ADR 0024) leaves
+        `_latest.json` untouched: past hours and days are never fetched again by the live run.
         """
         original_sha = sha256(content)
         content, redactions = redact(content)
@@ -103,7 +105,7 @@ class RawStore:
         latest = self.latest(source_id)
         prev = latest.get(_safe(key), {})
         if prev.get("change_sha256", prev.get("sha256")) == change:
-            if state is not None and prev.get("state") != state:
+            if update_latest and state is not None and prev.get("state") != state:
                 prev["state"] = state  # e.g. a new UTC day: keep incremental state current
                 self._latest_file(source_id).write_text(
                     json.dumps(latest, indent=2, sort_keys=True) + "\n")
@@ -141,8 +143,9 @@ class RawStore:
             latest[_safe(key)]["state"] = state
             (d / f"{stem}.manifest.json").write_text(
                 json.dumps(man, indent=2, sort_keys=True) + "\n")
-        self._latest_file(source_id).write_text(
-            json.dumps(latest, indent=2, sort_keys=True) + "\n")
+        if update_latest:
+            self._latest_file(source_id).write_text(
+                json.dumps(latest, indent=2, sort_keys=True) + "\n")
         return True, digest, path
 
     def touch_state(self, source_id: str, key: str, state: dict) -> None:
