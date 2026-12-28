@@ -182,6 +182,57 @@ def pdf_results(root: Path) -> list[dict]:
     return [{**rows[q], "label": lab} for q, lab in PDF_LABELS.items() if q in rows]
 
 
+def _num(v) -> str:
+    """Seed values as plain text: 1300 -> '1,300', 7.47 -> '7.47'."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return str(v)
+    return f"{int(f):,}" if f.is_integer() else f"{f:g}"
+
+
+def glance(labs: list[dict], root: Path) -> list[dict]:
+    """'At a glance' cards: EPA's results in plain words, from curated and seed data only."""
+    seed = {r["quantity"]: r for r in _rows(root / "data/seed/epa_results_pdfs_20261226.csv")}
+    by = {x["label"]: x for x in labs}
+
+    def v(q):
+        return _num(seed[q]["value"]) if q in seed else None
+
+    cards = []
+    air = by.get(MEDIUM_LABELS["air_filter"])
+    if air:
+        nd = sum(n for k, n in air["counts"] if k.upper() in ("NON DETECT", "ND"))
+        cards.append({"title": "Air filters during the event",
+                      "big": ("all non-detect" if nd == air["n"]
+                              else f"{nd} of {air['n']} non-detect"),
+                      "small": f"{air['n']} locations"})
+    soil = by.get(MEDIUM_LABELS["soil_nonstructure"])
+    if soil:
+        c = dict(soil["counts"])
+        small = f"{c['pending']} still pending" if c.get("pending") else ""
+        if v("soil_rml_stated"):
+            small += f"{'; ' if small else ''}EPA's comparison level: {v('soil_rml_stated')} mg/kg"
+        cards.append({"title": "Soil away from buildings",
+                      "big": f"{c.get('below background', 0)} of {soil['n']} below background",
+                      "small": small})
+    if v("water_25nov_all_nd") and v("pws_post_detected") and v("sw_post_detected"):
+        later = int(float(seed["pws_post_detected"]["value"])
+                    + float(seed["sw_post_detected"]["value"]))
+        cards.append({"title": "Water",
+                      "big": "lead measured in some samples",
+                      "small": (f"All {v('water_25nov_all_nd')} samples from 25 Nov non-detect. "
+                                f"Later: {later} measured, up to {v('pws_post_max')} µg/L. "
+                                f"Before the detonation: {v('sw_pre_detected')} measured, up "
+                                f"to {v('sw_pre_max')} µg/L.")})
+    if v("res_soil_max_post_sw_10_15mi"):
+        cards.append({"title": "Homes (EPA summary by area)",
+                      "big": f"highest yard soil {v('res_soil_max_post_sw_10_15mi')} mg/kg",
+                      "small": "after the detonation, southwest 10-15 miles (199 before); "
+                               "a single highest value, not an average"})
+    return cards
+
+
 def gone_pages(raw: Path, logs: Path | None = None) -> list[dict]:
     """Sources retired because the publisher removed the page (ADR 0018), with the last
     archived copy. Reads the source registry and raw manifests only."""
@@ -316,7 +367,7 @@ def build(out: Path, root: Path = Path(".")) -> Path:
         f'<td><a href="{_e(d["archived"])}">archived copy</a></td></tr>' for d in docs)
 
     labs_html = "" if not labs else (
-        "<h2>EPA laboratory results</h2><p>As EPA published them on its sampling maps, "
+        "<h2>Details: EPA's results maps</h2><p>As EPA published them on its sampling maps, "
         "counted by EPA's own labels. The maps do not give the detection limits behind "
         "&ldquo;NON DETECT&rdquo; or the background levels behind &ldquo;below "
         "background&rdquo;. Soil lab results carry EPA's laboratory qualifier codes (such "
@@ -332,7 +383,7 @@ def build(out: Path, root: Path = Path(".")) -> Path:
         + f'</table></div><p class="muted">Data table: <a href="{BLOB}/data/curated/'
         'epa_sampling_results.csv">epa_sampling_results.csv</a>.</p>')
     pdfs_html = "" if not pdfs else (
-        "<h3>From EPA's results documents (posted by 26 December)</h3><p>Copied by hand from "
+        "<h2>Details: EPA's results documents (posted by 26 December)</h2><p>Copied by hand from "
         "six summary PDFs on EPA's response site, each figure with its archived file and page. "
         "Values are as EPA published them; konis does not say what caused any value or "
         "whether it is a health concern. EPA's residential summary uses reporting limits in "
@@ -347,7 +398,7 @@ def build(out: Path, root: Path = Path(".")) -> Path:
         + f'</table></div><p class="muted">All figures: <a href="{BLOB}/data/seed/'
         'epa_results_pdfs_20261226.csv">epa_results_pdfs_20261226.csv</a>.</p>')
     gone_html = "" if not gone else (
-        "<h2>Pages that have disappeared</h2><p>Official pages that stopped loading after konis "
+        "<h2>Official pages that have disappeared</h2><p>Official pages that stopped loading after konis "
         "archived them. &ldquo;Last loaded&rdquo; is the last time the page opened; it had not "
         "changed since the archived copy was saved.</p>"
         '<div class="tablewrap"><table><tr><th>Page</th><th>Publisher</th>'
@@ -358,77 +409,95 @@ def build(out: Path, root: Path = Path(".")) -> Path:
             f'{_e(g["fetched_at_utc"][:16].replace("T", " "))}</a></td></tr>' for g in gone)
         + "</table></div>")
 
+    cards = glance(labs, root)
+    cards_html = "".join(
+        f'<div class="fact"><span class="muted">{_e(c["title"])}</span><b>{_e(c["big"])}</b>'
+        f'<span class="muted">{_e(c["small"])}</span></div>' for c in cards)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>konis status</title><style>{CSS}</style></head><body><main>
-<h1>konis: archive status</h1>
-<p class="muted">Independent archive of public data on the 25 November 2026 lead azide
-detonation at the Iowa Army Ammunition Plant. Page built {built}.</p>
+<title>IAAAP detonation: what has been published</title><style>{CSS}</style></head><body><main>
+<h1>Iowa Army Ammunition Plant detonation: what has been published</h1>
+<p class="muted">On 25 November 2026 the Army destroyed degraded lead azide at the Iowa Army
+Ammunition Plant near Middletown, Iowa. This page shows what the EPA and other agencies have
+published about it since. It comes from konis, an independent archive that saves a copy of each
+official update. Page updated {built}.</p>
 <div class="note"><b>Unofficial and independent.</b> Not public health or medical advice; not
-affiliated with the EPA, the U.S. Army or any state agency. Official information:
+affiliated with the EPA, the U.S. Army or any state agency. For health questions and official
+guidance:
+<a href="https://hhs.iowa.gov/health-prevention/environmental-health/lead-exposure-surveillance">Iowa HHS</a> ·
 <a href="https://response.epa.gov/site/site_profile.aspx?site_id=17211">EPA</a> ·
 <a href="https://www.army.mil/asc">U.S. Army</a> ·
 <a href="https://homelandsecurity.iowa.gov/iowa-army-munitions-disposition-resources">Iowa HSEMD</a> ·
-<a href="https://hhs.iowa.gov/health-prevention/environmental-health/lead-exposure-surveillance">Iowa HHS</a> ·
 <a href="https://epa.illinois.gov/iowa-plant-updates.html">Illinois EPA</a> ·
 <a href="https://dnr.mo.gov/iowa-lead-azide-detonation">Missouri DNR</a></div>
 
-<div class="facts">
-<div class="fact"><span class="muted">Detonation</span><b>25 Nov, ~9:00 a.m. CST</b>
-<span class="muted">Army statement; seismic record agrees</span></div>
-<div class="fact"><span class="muted">Latest capture</span><b>{_e((latest or "none")[:16].replace("T", " "))} UTC</b>
-<span class="muted">every 30 minutes</span></div>
-<div class="fact"><span class="muted">Army model, ≥ 5 µg/ft² (floors)</span>
-<b>{_e(area.get("surface_deposition_area_ge_5_ug_ft2", "?"))} sq mi</b>
-<span class="muted">modelled before the event, not measured</span></div>
-<div class="fact"><span class="muted">Army model, ≥ 100 µg/ft² (window sills)</span>
-<b>{_e(area.get("surface_deposition_area_ge_100_ug_ft2", "?"))} sq mi</b>
-<span class="muted">same model</span></div>
-</div>
+<h2>At a glance: EPA's results so far</h2>
+<div class="facts">{cards_html}</div>
+<p>These are EPA's own results and words. konis does not say what caused any value or whether
+any value is a health concern; that is for EPA and the state health departments. Lead is found
+in soil and water even without an event like this, which is why EPA compares results with
+samples taken before the detonation and with background levels.</p>
 
-<h2>Airborne lead, EPA Xact monitors</h2>
+{labs_html}
+{pdfs_html}
+
+<h2>What the terms mean</h2>
+<ul>
+<li><b>Non-detect (ND):</b> the lab did not find lead above the smallest amount its test can
+measure (the <i>reporting limit</i>). It does not prove there was no lead at all.</li>
+<li><b>Below background:</b> EPA's label for a soil result no higher than the lead normally
+found in local soil. EPA has not published the background levels it used.</li>
+<li><b>RML (Removal Management Level):</b> a level EPA uses to help decide whether a cleanup
+may be needed. EPA states 200 mg/kg for lead in soil here.</li>
+<li><b>Units:</b> mg/kg is milligrams of lead per kilogram of soil; µg/L is micrograms per
+litre of water; µg/ft² is micrograms per square foot of a wiped surface; µg/m³ is micrograms
+per cubic metre of air.</li>
+</ul>
+
+<h2>Real-time air monitors</h2>
+{notice}
+<details><summary>Show the readings from EPA's four real-time lead monitors</summary>
 <p>Each panel is one monitor, nearest the plant first; all four lie south-west of it.
 Grey points are readings EPA reported as 0; blue stems are readings reported above 0
 (hover for the value). For scale, the short-term screening level cited on EPA's map is
 32 µg/m³, thousands of times higher than the top of these axes.</p>
-{notice}<div class="grid4">{panels}</div>
+<div class="grid4">{panels}</div>
 <p class="muted">EPA has not published these monitors' detection limit, so a reported 0 is not
 "no lead" and a small positive value is not a confirmed detection. EPA's own map rounds to one
 decimal place and shows these values as 0.0. Data table:
-<a href="{BLOB}/data/curated/xact_lead.csv">xact_lead.csv</a>.</p>
-
-{labs_html}
-{pdfs_html}
-<h2>Capture health{f", {day}" if day else ""}</h2>
-<p>{"All sources captured in every run so far today." if not failing else
-f"{len(failing)} source(s) had at least one failed run today; a single failure is usually a "
-"temporary website error and is retried next run."}</p>
-{flist}
-<details><summary>All {len(hrows)} sources</summary><div class="tablewrap"><table>
-<tr><th>Source</th><th>Runs ok</th><th>Last failure</th></tr>{hlist}</table></div></details>
-
-<h2>Archived official documents</h2>
-<p>Newest first. Each links to the publisher's copy and to konis's archived copy, which stays
-available if the publisher's link changes.</p>
-<div class="tablewrap"><table><tr><th>Document</th><th>Publisher</th><th>Latest version archived (UTC)</th>
-<th></th></tr>{dlist}</table></div>
+<a href="{BLOB}/data/curated/xact_lead.csv">xact_lead.csv</a>.</p></details>
 
 {gone_html}
-<h2>How long konis keeps collecting</h2>
-<p>Every 30 minutes until all three have happened: three dry days at Burlington airport, then
-a gusty day, and EPA or the Army publishing soil and air laboratory results. After that, once a
-day until <b>30 April 2027</b>, when scheduled collection ends. If the lab results have not
-appeared by <b>23 February 2027</b> (90 days after the detonation), collection drops to once a
-day anyway. Rules fixed in advance:
-<a href="{BLOB}/docs/adr/0003-capture-schedule.md">ADR 0003</a> and
-<a href="{BLOB}/docs/adr/0017-capture-backstop-90-days.md">ADR 0017</a>.</p>
 
-<h2>More</h2>
-<p><a href="{REPO}">Repository and README</a> ·
-<a href="{REPO}/releases">Weekly data releases</a> ·
-<a href="{BLOB}/docs/lessons.md">Lessons</a> ·
-<a href="{REPO}/tree/main/docs/results">Analysis reports</a> ·
-<a href="{BLOB}/LICENSE-DATA.md">Data license</a></p>
+<h2>Background</h2>
+<ul>
+<li><b>Detonation time:</b> about 9:00 a.m. CST on 25 November 2026, as the Army states; a
+public seismometer 37 km away agrees.</li>
+<li><b>The Army's forecast:</b> before the event, the Army modelled lead settling above EPA's
+floor-dust level (5 µg/ft²) over about {_e(area.get("surface_deposition_area_ge_5_ug_ft2", "?"))}
+square miles and above the window-sill level (100 µg/ft²) over about
+{_e(area.get("surface_deposition_area_ge_100_ug_ft2", "?"))} square miles, in a band to the
+south-west. This was a model, not a measurement.</li>
+<li><b>How long konis keeps collecting:</b> every 30 minutes for now; then once a day, at the
+latest from 23 February 2027, until collection ends on 30 April 2027
+(<a href="{BLOB}/docs/adr/0003-capture-schedule.md">rules set in advance</a>).</li>
+</ul>
+
+<h2>For data users</h2>
+<p>Latest capture: <b>{_e((latest or "none")[:16].replace("T", " "))} UTC</b> (every 30
+minutes). <a href="{REPO}">Repository and README</a> ·
+<a href="{REPO}/releases">weekly data releases</a> ·
+<a href="{BLOB}/docs/lessons.md">lessons</a> ·
+<a href="{BLOB}/LICENSE-DATA.md">data license</a>.</p>
+<details><summary>Archived official documents ({len(docs)})</summary>
+<p>Newest first. Each links to the publisher's copy and to konis's archived copy, which stays
+available if the publisher's link changes.</p>
+<div class="tablewrap"><table><tr><th>Document</th><th>Publisher</th>
+<th>Latest version archived (UTC)</th><th></th></tr>{dlist}</table></div></details>
+<details><summary>Capture health{f", {day}" if day else ""}: {
+"all sources OK" if not failing else f"{len(failing)} source(s) with a failed run"}</summary>
+{flist}<div class="tablewrap"><table>
+<tr><th>Source</th><th>Runs ok</th><th>Last failure</th></tr>{hlist}</table></div></details>
 </main></body></html>
 """
     out.mkdir(parents=True, exist_ok=True)
