@@ -3150,10 +3150,10 @@
     "sha256": "74c05b8457540c399698a5fde91162c905dd1f80dd9517fdc1cd6548e79cfc5a"
   },
   "2026122803": {
-    "change_sha256": "cd04b99aa85a897168dcdeb96a3df8f986838afe529c2a990913e4e698b276ed",
-    "fetched_at_utc": "2026-12-28T04:09:44.752745+00:00",
-    "file": "airnow_hourly/2026-12-28/2026122803__20261228T040944Z__cd04b99aa85a.dat",
-    "sha256": "cd04b99aa85a897168dcdeb96a3df8f986838afe529c2a990913e4e698b276ed"
+    "change_sha256": "a715900464fd603bc9af4a200d2707a6c0a5ecfcd1dda21c939ab59f7b9e3ebd",
+    "fetched_at_utc": "2026-12-28T04:39:58.624016+00:00",
+    "file": "airnow_hourly/2026-12-28/2026122803__20261228T043958Z__a715900464fd.dat",
+    "sha256": "a715900464fd603bc9af4a200d2707a6c0a5ecfcd1dda21c939ab59f7b9e3ebd"
   },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
