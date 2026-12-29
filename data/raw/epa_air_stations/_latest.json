@@ -12,13 +12,13 @@
     }
   },
   "full": {
-    "change_sha256": "9b5f2e31423989f25288bffd8776b6768a44eca349f0164a604d07db10fd039f",
-    "fetched_at_utc": "2026-12-29T15:07:29.086790+00:00",
-    "file": "epa_air_stations/2026-12-29/full__20261229T150729Z__9b5f2e314239.json",
-    "sha256": "9b5f2e31423989f25288bffd8776b6768a44eca349f0164a604d07db10fd039f",
+    "change_sha256": "3f6dd0a41fb7ff87f23208dc29231b69bfa9031bc94849991a8f4c178d0792ef",
+    "fetched_at_utc": "2026-12-29T17:07:28.880944+00:00",
+    "file": "epa_air_stations/2026-12-29/full__20261229T170728Z__3f6dd0a41fb7.json",
+    "sha256": "3f6dd0a41fb7ff87f23208dc29231b69bfa9031bc94849991a8f4c178d0792ef",
     "state": {
       "count": 43,
-      "data_last_edit_ms": 1798553721191,
+      "data_last_edit_ms": 1798564009287,
       "day": "2026-12-29",
       "max_oid": 43
     }
