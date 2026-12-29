@@ -1,0 +1,31 @@
+{
+  "after_oid": 43,
+  "bytes": 303,
+  "change_sha256": "a34c3d8d45cd99b538fe5b6fe15f1104f190f3dbe4872dabffd3279f5790ac1b",
+  "data_last_edit_ms": 1798553721191,
+  "feature_count": 0,
+  "feature_count_total": 43,
+  "fetched_at_utc": "2026-12-29T15:37:29.890695+00:00",
+  "fields": [
+    "OBJECTID",
+    "Station_ID",
+    "Instrument_Type",
+    "GlobalID"
+  ],
+  "file": "delta__20261229T153729Z__08943d176dd7.json",
+  "key": "delta",
+  "kind": "arcgis_layer",
+  "mode": "delta",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-52554227960-1",
+  "sha256": "08943d176dd7a4f230076561f369b75070ecd06da3c2a97b257b4ad8b09fde28",
+  "source_id": "epa_air_stations",
+  "state": {
+    "count": 43,
+    "data_last_edit_ms": 1798553721191,
+    "day": "2026-12-29",
+    "max_oid": 43
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Sampling_and_Monitoring_Location/FeatureServer/0"
+}
