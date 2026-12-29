@@ -1,12 +1,12 @@
 {
   "delta": {
-    "change_sha256": "a34c3d8d45cd99b538fe5b6fe15f1104f190f3dbe4872dabffd3279f5790ac1b",
-    "fetched_at_utc": "2026-12-29T15:37:29.890695+00:00",
-    "file": "epa_air_stations/2026-12-29/delta__20261229T153729Z__08943d176dd7.json",
-    "sha256": "08943d176dd7a4f230076561f369b75070ecd06da3c2a97b257b4ad8b09fde28",
+    "change_sha256": "cd473434a90cc0a6bf3ea9644b57d1668b731ee71524ca8906a9571cd3d800fd",
+    "fetched_at_utc": "2026-12-29T17:37:30.624854+00:00",
+    "file": "epa_air_stations/2026-12-29/delta__20261229T173730Z__3b5468863319.json",
+    "sha256": "3b5468863319a7de505c6e40de964b0ea73291babd4011505e8de2a7d7353d26",
     "state": {
       "count": 43,
-      "data_last_edit_ms": 1798553721191,
+      "data_last_edit_ms": 1798564009287,
       "day": "2026-12-29",
       "max_oid": 43
     }
