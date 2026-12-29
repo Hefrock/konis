@@ -1,8 +1,8 @@
 {
   "latest": {
-    "change_sha256": "3cc53269ebd699bff7fa8b3ec11ca2d53c42f47303befd8a695880e2fc5f5d3f",
-    "fetched_at_utc": "2026-12-28T23:09:41.803590+00:00",
-    "file": "metar_awc/2026-12-28/latest__20261228T230941Z__3cc53269ebd6.json",
-    "sha256": "3cc53269ebd699bff7fa8b3ec11ca2d53c42f47303befd8a695880e2fc5f5d3f"
+    "change_sha256": "a7878a371c19c0943aece47cef9ec07c37361897047ec365c45d910f5dc5e641",
+    "fetched_at_utc": "2026-12-29T00:09:44.058613+00:00",
+    "file": "metar_awc/2026-12-29/latest__20261229T000944Z__a7878a371c19.json",
+    "sha256": "a7878a371c19c0943aece47cef9ec07c37361897047ec365c45d910f5dc5e641"
   }
 }
