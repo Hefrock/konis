@@ -1,0 +1,29 @@
+{
+  "bytes": 10421,
+  "change_sha256": "9b5f2e31423989f25288bffd8776b6768a44eca349f0164a604d07db10fd039f",
+  "data_last_edit_ms": 1798553721191,
+  "feature_count_total": 43,
+  "fetched_at_utc": "2026-12-29T15:07:29.086790+00:00",
+  "fields": [
+    "OBJECTID",
+    "Station_ID",
+    "Instrument_Type",
+    "GlobalID"
+  ],
+  "file": "full__20261229T150729Z__9b5f2e314239.json",
+  "key": "full",
+  "kind": "arcgis_layer",
+  "mode": "full",
+  "publisher": "EPA Region 7",
+  "run_id": "gh-52548548292-1",
+  "sha256": "9b5f2e31423989f25288bffd8776b6768a44eca349f0164a604d07db10fd039f",
+  "source_id": "epa_air_stations",
+  "state": {
+    "count": 43,
+    "data_last_edit_ms": 1798553721191,
+    "day": "2026-12-29",
+    "max_oid": 43
+  },
+  "tier": "T1",
+  "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Sampling_and_Monitoring_Location/FeatureServer/0"
+}
