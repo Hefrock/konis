@@ -1,0 +1,16 @@
+{
+  "bytes": 72371,
+  "change_sha256": "cd855468533e8228a33230a6b6819013be3bf665eecad2a605075b72d80cb85f",
+  "content_type": "text/html; charset=utf-8",
+  "fetched_at_utc": "2026-12-29T14:39:40.390522+00:00",
+  "file": "page__20261229T143940Z__6a5808e76ebc.html",
+  "final_url": "https://www.army.mil/asc",
+  "key": "page",
+  "kind": "page",
+  "publisher": "U.S. Army ASC",
+  "run_id": "gh-52543042792-1",
+  "sha256": "6a5808e76ebc54c102bb2457d77c0d25086b0f79a02cc8e604d273aae924d2a9",
+  "source_id": "army_asc_updates",
+  "tier": "T1",
+  "url": "https://www.army.mil/asc"
+}
