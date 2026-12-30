@@ -1,0 +1,27 @@
+{
+  "bytes": 91333,
+  "change_sha256": "0ab4bd53a97082b6d5a429e8937d36078edd85fded058d2930bab93ee3b3c9f8",
+  "content_type": "application/pdf",
+  "fetched_at_utc": "2026-12-30T15:40:07.962620+00:00",
+  "file": "response.epa.gov_Summary-of-EPA-Residential-Sampling-Results.pdf_b01e54d7c9__20261230T154007Z__0ab4bd53a970.pdf",
+  "final_url": "https://response.epa.gov/sites/17211/files/Summary%20of%20EPA%20Residential%20Sampling%20Results.pdf",
+  "key": "response.epa.gov_Summary-of-EPA-Residential-Sampling-Results.pdf_b01e54d7c9",
+  "kind": "linked_doc",
+  "parent_raw_sha256": "5b594acf7a6fe618dcf9cb60a64d5224c5d4f6902d3b2ade391300e574b37669",
+  "parent_source_id": "epa_osc_site",
+  "parent_url": "https://response.epa.gov/site/site_profile.aspx?site_id=17211",
+  "publisher": "response.epa.gov",
+  "run_id": "gh-52782489397-1",
+  "sha256": "0ab4bd53a97082b6d5a429e8937d36078edd85fded058d2930bab93ee3b3c9f8",
+  "source_id": "linked_docs",
+  "state": {
+    "bytes": 91333,
+    "etag": null,
+    "last_checked_utc": "2026-12-30T15:40:07.962620+00:00",
+    "last_modified": null,
+    "sha256": "0ab4bd53a97082b6d5a429e8937d36078edd85fded058d2930bab93ee3b3c9f8",
+    "url": "https://response.epa.gov/sites/17211/files/Summary%20of%20EPA%20Residential%20Sampling%20Results.pdf"
+  },
+  "tier": "T1",
+  "url": "https://response.epa.gov/sites/17211/files/Summary%20of%20EPA%20Residential%20Sampling%20Results.pdf"
+}
