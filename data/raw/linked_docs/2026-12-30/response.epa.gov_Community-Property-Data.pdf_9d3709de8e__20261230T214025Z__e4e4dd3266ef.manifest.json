@@ -1,0 +1,27 @@
+{
+  "bytes": 110522,
+  "change_sha256": "e4e4dd3266ef0105ce1700045a25beefe1050ebd128140f21eda74c3263fe0e2",
+  "content_type": "application/pdf",
+  "fetched_at_utc": "2026-12-30T21:40:25.755229+00:00",
+  "file": "response.epa.gov_Community-Property-Data.pdf_9d3709de8e__20261230T214025Z__e4e4dd3266ef.pdf",
+  "final_url": "https://response.epa.gov/sites/17211/files/Community%20Property%20Data.pdf",
+  "key": "response.epa.gov_Community-Property-Data.pdf_9d3709de8e",
+  "kind": "linked_doc",
+  "parent_raw_sha256": "a292314ee2d812c54a574517e09ef50a857ac8875bb74c4e3d015e7920a18820",
+  "parent_source_id": "epa_osc_site",
+  "parent_url": "https://response.epa.gov/site/site_profile.aspx?site_id=17211",
+  "publisher": "response.epa.gov",
+  "run_id": "gh-52845018720-1",
+  "sha256": "e4e4dd3266ef0105ce1700045a25beefe1050ebd128140f21eda74c3263fe0e2",
+  "source_id": "linked_docs",
+  "state": {
+    "bytes": 110522,
+    "etag": null,
+    "last_checked_utc": "2026-12-30T21:40:25.755229+00:00",
+    "last_modified": null,
+    "sha256": "e4e4dd3266ef0105ce1700045a25beefe1050ebd128140f21eda74c3263fe0e2",
+    "url": "https://response.epa.gov/sites/17211/files/Community%20Property%20Data.pdf"
+  },
+  "tier": "T1",
+  "url": "https://response.epa.gov/sites/17211/files/Community%20Property%20Data.pdf"
+}
