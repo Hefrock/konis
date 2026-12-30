@@ -769,7 +769,7 @@ date_utc,source_id,runs,runs_ok,runs_failed,stored,unchanged,empty,error,blocked
 2026-12-30,epa_viewer_webmap,16,16,0,0,16,0,0,0,,health/1
 2026-12-30,epa_water_locations,16,16,0,0,16,0,0,0,,health/1
 2026-12-30,epa_xact_metals,16,16,0,0,16,0,0,0,,health/1
-2026-12-30,iem_asos,16,12,4,1,23,0,4,0,"ConnectionError: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=BRL&station=MLI&station=OTM&station=IRK&station=UIN&data=all&year1=2026&month1=12&day1=28&year2=2026&month2=12&day2=29&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=empty&trace=T&direct=no&report_type=3&report_type=4 (Caused by NewConnectionError(""HTTPSConnection(host='mesonet.agron.iastate.edu', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable""))",health/1
+2026-12-30,iem_asos,16,11,5,1,21,0,5,0,"ConnectionError: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=BRL&station=MLI&station=OTM&station=IRK&station=UIN&data=all&year1=2026&month1=12&day1=28&year2=2026&month2=12&day2=29&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=empty&trace=T&direct=no&report_type=3&report_type=4 (Caused by NewConnectionError(""HTTPSConnection(host='mesonet.agron.iastate.edu', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable""))",health/1
 2026-12-30,iepa_pdf_77827,16,16,0,0,16,0,0,0,,health/1
 2026-12-30,iepa_pdf_78382,16,16,0,0,16,0,0,0,,health/1
 2026-12-30,iepa_updates,16,16,0,0,16,0,0,0,,health/1
