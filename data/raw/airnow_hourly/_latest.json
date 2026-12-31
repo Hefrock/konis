@@ -3660,10 +3660,10 @@
     "sha256": "7d71077a23a288fa456a2ae555827223b6e487f1c174ac10dbdc21c56c7b24ba"
   },
   "2026123116": {
-    "change_sha256": "acdd170b29fede3f1e895f0344be0008990e2e4389f4eeaf8bf5037965bd5425",
-    "fetched_at_utc": "2026-12-31T17:09:41.924603+00:00",
-    "file": "airnow_hourly/2026-12-31/2026123116__20261231T170941Z__acdd170b29fe.dat",
-    "sha256": "acdd170b29fede3f1e895f0344be0008990e2e4389f4eeaf8bf5037965bd5425"
+    "change_sha256": "dd55a8ab19cc07c3f13cbbf9600f251070f57c5bdac81edbd63e5e4855fbbcea",
+    "fetched_at_utc": "2026-12-31T17:30:53.929555+00:00",
+    "file": "airnow_hourly/2026-12-31/2026123116__20261231T173053Z__dd55a8ab19cc.dat",
+    "sha256": "dd55a8ab19cc07c3f13cbbf9600f251070f57c5bdac81edbd63e5e4855fbbcea"
   },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
