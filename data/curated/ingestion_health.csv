@@ -812,33 +812,33 @@ date_utc,source_id,runs,runs_ok,runs_failed,stored,unchanged,empty,error,blocked
 2026-12-31,mo_governor_post_detonation,52,52,0,0,52,0,0,0,,health/1
 2026-12-31,mo_governor_public_animal_health,52,52,0,0,52,0,0,0,,health/1
 2026-12-31,mo_governor_seoc_activation,52,52,0,0,52,0,0,0,,health/1
-2027-01-01,airnow_hourly,24,24,0,23,97,0,0,0,,health/1
-2027-01-01,army_article_297076,24,22,2,0,22,0,0,2,HTTP 403,health/1
-2027-01-01,army_article_297078,24,22,2,0,22,0,0,2,HTTP 403,health/1
-2027-01-01,army_article_297079,24,22,2,0,22,0,0,2,HTTP 403,health/1
-2027-01-01,army_article_297080,24,22,2,0,22,0,0,2,HTTP 403,health/1
-2027-01-01,army_asc_updates,24,22,2,0,22,0,0,2,HTTP 403,health/1
-2027-01-01,epa_air_cassette_results,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_air_stations,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_news_initial_air,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_osc_documents,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_osc_site,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_soil_nonstructure,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_soil_results,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_viewer_experience,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_viewer_webmap,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_water_locations,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,epa_xact_metals,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,iem_asos,24,19,5,1,37,0,5,0,"ConnectionError: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=BRL&station=MLI&station=OTM&station=IRK&station=UIN&data=all&year1=2026&month1=12&day1=30&year2=2026&month2=12&day2=31&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=empty&trace=T&direct=no&report_type=3&report_type=4 (Caused by NewConnectionError(""HTTPSConnection(host='mesonet.agron.iastate.edu', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable""))",health/1
-2027-01-01,iepa_pdf_77827,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,iepa_pdf_78382,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,iepa_updates,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,iowa_hhs_lead,24,0,24,0,0,0,0,24,HTTP 403,health/1
-2027-01-01,iowa_hsemd_resources,24,0,24,0,0,0,0,24,HTTP 403,health/1
-2027-01-01,linked_docs,1,1,0,0,28,0,0,0,,health/1
-2027-01-01,metar_awc,24,24,0,13,11,0,0,0,,health/1
-2027-01-01,mo_dnr_detonation,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,mo_governor_new_details,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,mo_governor_post_detonation,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,mo_governor_public_animal_health,24,24,0,0,24,0,0,0,,health/1
-2027-01-01,mo_governor_seoc_activation,24,24,0,0,24,0,0,0,,health/1
+2027-01-01,airnow_hourly,25,25,0,24,101,0,0,0,,health/1
+2027-01-01,army_article_297076,25,23,2,0,23,0,0,2,HTTP 403,health/1
+2027-01-01,army_article_297078,25,23,2,0,23,0,0,2,HTTP 403,health/1
+2027-01-01,army_article_297079,25,23,2,0,23,0,0,2,HTTP 403,health/1
+2027-01-01,army_article_297080,25,23,2,0,23,0,0,2,HTTP 403,health/1
+2027-01-01,army_asc_updates,25,23,2,0,23,0,0,2,HTTP 403,health/1
+2027-01-01,epa_air_cassette_results,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_air_stations,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_news_initial_air,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_osc_documents,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_osc_site,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_soil_nonstructure,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_soil_results,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_viewer_experience,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_viewer_webmap,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_water_locations,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,epa_xact_metals,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,iem_asos,25,20,5,1,39,0,5,0,"ConnectionError: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=BRL&station=MLI&station=OTM&station=IRK&station=UIN&data=all&year1=2026&month1=12&day1=30&year2=2026&month2=12&day2=31&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=empty&trace=T&direct=no&report_type=3&report_type=4 (Caused by NewConnectionError(""HTTPSConnection(host='mesonet.agron.iastate.edu', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable""))",health/1
+2027-01-01,iepa_pdf_77827,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,iepa_pdf_78382,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,iepa_updates,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,iowa_hhs_lead,25,0,25,0,0,0,0,25,HTTP 403,health/1
+2027-01-01,iowa_hsemd_resources,25,0,25,0,0,0,0,25,HTTP 403,health/1
+2027-01-01,linked_docs,2,2,0,0,56,0,0,0,,health/1
+2027-01-01,metar_awc,25,25,0,13,12,0,0,0,,health/1
+2027-01-01,mo_dnr_detonation,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,mo_governor_new_details,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,mo_governor_post_detonation,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,mo_governor_public_animal_health,25,25,0,0,25,0,0,0,,health/1
+2027-01-01,mo_governor_seoc_activation,25,25,0,0,25,0,0,0,,health/1
