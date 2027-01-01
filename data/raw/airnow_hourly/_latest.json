@@ -3804,10 +3804,10 @@
     "sha256": "ddc373302574c1c75778a34793717bf14b239fef77ec5775b2d4a927c1ae1ff5"
   },
   "2027010116": {
-    "change_sha256": "6fb97d73bd74130c8e8887adff59c32efb9148ffa41e78c19d007dd3fcc29dbf",
-    "fetched_at_utc": "2027-01-01T17:09:39.133143+00:00",
-    "file": "airnow_hourly/2027-01-01/2027010116__20270101T170939Z__6fb97d73bd74.dat",
-    "sha256": "6fb97d73bd74130c8e8887adff59c32efb9148ffa41e78c19d007dd3fcc29dbf"
+    "change_sha256": "583e48b0f9dfb87bdb91509cc05b2d9814c684bcf81b4e9880dfc5c467b88bcd",
+    "fetched_at_utc": "2027-01-01T17:39:37.033541+00:00",
+    "file": "airnow_hourly/2027-01-01/2027010116__20270101T173937Z__583e48b0f9df.dat",
+    "sha256": "583e48b0f9dfb87bdb91509cc05b2d9814c684bcf81b4e9880dfc5c467b88bcd"
   },
   "sites": {
     "change_sha256": "7e1b0c0d60b041725f686ad02955d85ebdc989bea1e1446b5164632d3bbc6d3e",
